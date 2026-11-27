@@ -1,1 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SIMPEG Klinik Pratama Sehat</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>SIMPEG</h2>
+            <p class="subtitle">Klinik Pratama Sehat</p>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Dashboard</a></li>
+                    <li><a href="pegawai.html">Data Pegawai</a></li>
+                    <li><a href="tambah-pegawai.html">Tambah Pegawai</a></li>
+                    <li><a href="absensi.html">Absensi & Shift</a></li>
+                </ul>
+            </nav>
+        </aside>
 
+        <main class="main-content">
+            <header>
+                <h1>Dashboard Kepegawaian</h1>
+                <div class="user-info">Admin HRD</div>
+            </header>
+
+            <section class="cards">
+                <div class="card">
+                    <h3>Total Pegawai</h3>
+                    <p class="number">28</p>
+                </div>
+                <div class="card">
+                    <h3>Pegawai Tetap</h3>
+                    <p class="number">20</p>
+                </div>
+                <div class="card">
+                    <h3>Pegawai Kontrak</h3>
+                    <p class="number">8</p>
+                </div>
+            </section>
+
+            <section class="content-box">
+                <div class="box-header">
+                    <h2>Pegawai Baru Bergabung</h2>
+                    <a href="pegawai.html" class="btn">Lihat Semua Pegawai</a>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NIP</th>
+                            <th>Nama Lengkap</th>
+                            <th>Jabatan</th>
+                            <th>Unit / Poli</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PEG-001</td>
+                            <td>dr. Putri Gracia</td>
+                            <td>Dokter Umum</td>
+                            <td>Poli Umum</td>
+                            <td><span class="badge tetap">Tetap</span></td>
+                        </tr>
+                        <tr>
+                            <td>PEG-002</td>
+                            <td>Ns. Ledy Oktavia, S.Kep</td>
+                            <td>Perawat Pelaksana</td>
+                            <td>UGD</td>
+                            <td><span class="badge tetap">Tetap</span></td>
+                        </tr>
+                        <tr>
+                            <td>PEG-003</td>
+                            <td>Apt Odi Kase, S.Farm</td>
+                            <td>Apoteker</td>
+                            <td>Instalasi Farmasi</td>
+                            <td><span class="badge kontrak">Kontrak</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
