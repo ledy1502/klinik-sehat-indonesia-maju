@@ -1,37 +1,161 @@
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const totalPegawai = 50;
-    const pegawaiTetap = 30;
-    const pegawaiKontrak = 20;
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SIMPEG Klinik Pratama Sehat</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>SIMPEG</h2>
+            <p class="subtitle">Klinik Pratama Sehat</p>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Dashboard</a></li>
+                    <li><a href="pegawai.html">Data Pegawai</a></li>
+                    <li><a href="tambah-pegawai.html">Tambah Pegawai</a></li>
+                    <li><a href="absensi.html">Absensi & Shift</a></li>
+                    <li><a href="login.html">Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
 
-    // 1. Ganti teks angka "28", "20", "8" jika muncul sebagai teks tunggal pada elemen
-    const targets = document.querySelectorAll("h1, h2, h3, h4, p, span, strong, div");
-    let replacedTotal = false;
-    let replacedTetap = false;
-    let replacedKontrak = false;
+        <main class="main-content">
+            <header>
+                <h1>Dashboard Kepegawaian</h1>
+                <div class="user-info" id="userInfo">Admin HRD</div>
+            </header>
 
-    for (const el of targets) {
-      if (el.children.length > 0) continue;
-      const text = el.textContent.trim();
+            <section class="cards">
+                <div class="card">
+                    <h3>Total Pegawai</h3>
+                    <p class="number" id="totalPegawai">50</p>
+                </div>
+                <div class="card">
+                    <h3>Pegawai Tetap</h3>
+                    <p class="number" id="pegawaiTetap">30</p>
+                </div>
+                <div class="card">
+                    <h3>Pegawai Kontrak</h3>
+                    <p class="number" id="pegawaiKontrak">20</p>
+                </div>
+            </section>
 
-      if (!replacedTotal && text === "28") {
-        el.textContent = String(totalPegawai);
-        replacedTotal = true;
-      } else if (!replacedTetap && text === "20") {
-        el.textContent = String(pegawaiTetap);
-        replacedTetap = true;
-      } else if (!replacedKontrak && text === "8") {
-        el.textContent = String(pegawaiKontrak);
-        replacedKontrak = true;
-      }
-    }
+            <section class="content-box">
+                <div class="box-header">
+                    <h2>Pegawai Baru Bergabung</h2>
+                    <a href="pegawai.html" class="btn">Lihat Semua Pegawai</a>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NIP</th>
+                            <th>Nama Lengkap</th>
+                            <th>Jabatan</th>
+                            <th>Unit / Poli</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyPegawaiBaru"></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
 
-    // 2. Cadangan: jika angka "28" tidak ditemukan persis, isi kartu statistik pertama
-    if (!replacedTotal) {
-      const firstStat = document.querySelector(".card p, .card h2, .card h3, .stat-card p, .stat-card h2, .stat-card h3");
-      if (firstStat) {
-        firstStat.textContent = String(totalPegawai);
-      }
-    }
-  });
-</script>
+    <script>
+        const STORAGE_KEY = "simpeg_klinik_pegawai_v1";
+
+        const dataAwal50 = [
+            { nip: "PEG-001", nama: "dr. Putri Gracia", jk: "Perempuan", jabatan: "Dokter Umum", unit: "Poli Umum", telp: "0812-3456-7890", status: "Tetap" },
+            { nip: "PEG-002", nama: "Ns. Ledy Oktavia, S.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0857-9270-0930", status: "Tetap" },
+            { nip: "PEG-003", nama: "apt. Odi Kase, S.Farm", jk: "Laki-laki", jabatan: "Apoteker", unit: "Instalasi Farmasi", telp: "0812-3456-7811", status: "Kontrak" },
+            { nip: "PEG-004", nama: "Maria Goreti, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0821-4455-6677", status: "Tetap" },
+            { nip: "PEG-005", nama: "Yohanes Bosco", jk: "Laki-laki", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0852-9988-7766", status: "Kontrak" },
+            { nip: "PEG-006", nama: "dr. Hendra Wijaya", jk: "Laki-laki", jabatan: "Dokter Umum", unit: "Poli Umum", telp: "0813-2201-4410", status: "Tetap" },
+            { nip: "PEG-007", nama: "drg. Ratna Kusuma", jk: "Perempuan", jabatan: "Dokter Gigi", unit: "Poli Gigi", telp: "0812-8810-3321", status: "Tetap" },
+            { nip: "PEG-008", nama: "Ns. Sari Lestari, S.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "Poli Umum", telp: "0853-4190-2214", status: "Tetap" },
+            { nip: "PEG-009", nama: "Ns. Budi Saputra, S.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0821-7730-9182", status: "Kontrak" },
+            { nip: "PEG-010", nama: "Mega Puspita, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0813-5509-1287", status: "Tetap" },
+            { nip: "PEG-011", nama: "apt. Dimas Pratama, S.Farm", jk: "Laki-laki", jabatan: "Apoteker", unit: "Instalasi Farmasi", telp: "0822-3019-4482", status: "Tetap" },
+            { nip: "PEG-012", nama: "Rina Nugroho, A.Md.Farm", jk: "Perempuan", jabatan: "Asisten Apoteker", unit: "Instalasi Farmasi", telp: "0856-8812-3094", status: "Kontrak" },
+            { nip: "PEG-013", nama: "Fajar Hidayat, A.Md.AK", jk: "Laki-laki", jabatan: "Analis Kesehatan", unit: "Laboratorium", telp: "0812-9043-1128", status: "Tetap" },
+            { nip: "PEG-014", nama: "Wulan Maharani, A.Md.AK", jk: "Perempuan", jabatan: "Analis Kesehatan", unit: "Laboratorium", telp: "0857-3319-8840", status: "Kontrak" },
+            { nip: "PEG-015", nama: "Agung Kurniawan", jk: "Laki-laki", jabatan: "Petugas Rekam Medis", unit: "Rekam Medis", telp: "0821-6094-7712", status: "Tetap" },
+            { nip: "PEG-016", nama: "Nadia Setyawati", jk: "Perempuan", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0813-7741-2095", status: "Kontrak" },
+            { nip: "PEG-017", nama: "Taufik Ramadhan", jk: "Laki-laki", jabatan: "Staf Keuangan", unit: "Keuangan & HRD", telp: "0852-1190-6634", status: "Tetap" },
+            { nip: "PEG-018", nama: "Yanti Anggraini, A.Md.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "Rawat Jalan", telp: "0812-4490-8821", status: "Tetap" },
+            { nip: "PEG-019", nama: "Rizky Permana, A.Md.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0858-2041-9930", status: "Kontrak" },
+            { nip: "PEG-020", nama: "Ayu Utami, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0823-9104-5529", status: "Tetap" },
+            { nip: "PEG-021", nama: "Wahyu Santoso", jk: "Laki-laki", jabatan: "Petugas Kebersihan", unit: "Umum & Kebersihan", telp: "0812-6671-3048", status: "Kontrak" },
+            { nip: "PEG-022", nama: "Melani Susanti", jk: "Perempuan", jabatan: "Petugas Kebersihan", unit: "Umum & Kebersihan", telp: "0857-4902-1183", status: "Kontrak" },
+            { nip: "PEG-023", nama: "Dian Pratiwi, A.Md.Farm", jk: "Perempuan", jabatan: "Asisten Apoteker", unit: "Instalasi Farmasi", telp: "0821-8840-2261", status: "Tetap" },
+            { nip: "PEG-024", nama: "Arif Rahman", jk: "Laki-laki", jabatan: "Petugas Keamanan", unit: "Keamanan", telp: "0813-3098-7745", status: "Tetap" },
+            { nip: "PEG-025", nama: "Citra Wulandari", jk: "Perempuan", jabatan: "Petugas Rekam Medis", unit: "Rekam Medis", telp: "0852-7741-9023", status: "Kontrak" },
+            { nip: "PEG-026", nama: "dr. Bayu Laksono", jk: "Laki-laki", jabatan: "Dokter Umum", unit: "Poli Umum", telp: "0812-1908-4456", status: "Tetap" },
+            { nip: "PEG-027", nama: "Putri Handayani, A.Md.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "Poli Gigi", telp: "0856-9012-3347", status: "Tetap" },
+            { nip: "PEG-028", nama: "Eko Prasetyo", jk: "Laki-laki", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0822-6619-0084", status: "Kontrak" },
+            { nip: "PEG-029", nama: "drg. Kevin Wijaya", jk: "Laki-laki", jabatan: "Dokter Gigi", unit: "Poli Gigi", telp: "0813-8821-5509", status: "Tetap" },
+            { nip: "PEG-030", nama: "Dewi Kartika, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0857-1102-8849", status: "Kontrak" },
+            { nip: "PEG-031", nama: "Ilham Mahendra, A.Md.AK", jk: "Laki-laki", jabatan: "Analis Kesehatan", unit: "Laboratorium", telp: "0821-3349-1120", status: "Tetap" },
+            { nip: "PEG-032", nama: "Siti Rahmawati", jk: "Perempuan", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0812-7710-9943", status: "Tetap" },
+            { nip: "PEG-033", nama: "Bagus Firmansyah, A.Md.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0853-9901-4428", status: "Kontrak" },
+            { nip: "PEG-034", nama: "Nurul Hidayah, A.Md.Farm", jk: "Perempuan", jabatan: "Asisten Apoteker", unit: "Instalasi Farmasi", telp: "0823-4410-8872", status: "Tetap" },
+            { nip: "PEG-035", nama: "Rendi Setiawan", jk: "Laki-laki", jabatan: "Petugas Keamanan", unit: "Keamanan", telp: "0812-5541-2290", status: "Kontrak" },
+            { nip: "PEG-036", nama: "Lina Marlina", jk: "Perempuan", jabatan: "Petugas Rekam Medis", unit: "Rekam Medis", telp: "0857-6620-3381", status: "Tetap" },
+            { nip: "PEG-037", nama: "dr. Anisa Rahma", jk: "Perempuan", jabatan: "Dokter Umum", unit: "Poli Umum", telp: "0813-1129-6604", status: "Tetap" },
+            { nip: "PEG-038", nama: "Dodi Ardiansyah", jk: "Laki-laki", jabatan: "Petugas Kebersihan", unit: "Umum & Kebersihan", telp: "0821-9087-3312", status: "Kontrak" },
+            { nip: "PEG-039", nama: "Maya Oktaviani, A.Md.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "Rawat Jalan", telp: "0852-4419-7708", status: "Tetap" },
+            { nip: "PEG-040", nama: "Galih Prakoso", jk: "Laki-laki", jabatan: "Staf Keuangan", unit: "Keuangan & HRD", telp: "0812-3380-1194", status: "Tetap" },
+            { nip: "PEG-041", nama: "Klara Angelina, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0822-7740-5519", status: "Kontrak" },
+            { nip: "PEG-042", nama: "Fikri Haikal, A.Md.AK", jk: "Laki-laki", jabatan: "Analis Kesehatan", unit: "Laboratorium", telp: "0856-1190-8832", status: "Tetap" },
+            { nip: "PEG-043", nama: "Novianti Sari", jk: "Perempuan", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0813-6602-4418", status: "Kontrak" },
+            { nip: "PEG-044", nama: "Reza Pahlevi, A.Md.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0821-5520-9914", status: "Tetap" },
+            { nip: "PEG-045", nama: "Shinta Damayanti, A.Md.Farm", jk: "Perempuan", jabatan: "Asisten Apoteker", unit: "Instalasi Farmasi", telp: "0857-8831-2209", status: "Kontrak" },
+            { nip: "PEG-046", nama: "Antonius Bria", jk: "Laki-laki", jabatan: "Petugas Keamanan", unit: "Keamanan", telp: "0812-9910-6647", status: "Tetap" },
+            { nip: "PEG-047", nama: "Yuliana Tallo", jk: "Perempuan", jabatan: "Petugas Rekam Medis", unit: "Rekam Medis", telp: "0823-1180-7725", status: "Tetap" },
+            { nip: "PEG-048", nama: "Bima Sakti, A.Md.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "Poli Umum", telp: "0852-3309-8816", status: "Kontrak" },
+            { nip: "PEG-049", nama: "Veronika Dhae, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0813-4421-0098", status: "Tetap" },
+            { nip: "PEG-050", nama: "Samuel Neno", jk: "Laki-laki", jabatan: "Petugas Kebersihan", unit: "Umum & Kebersihan", telp: "0821-2290-4461", status: "Kontrak" }
+        ];
+
+        function getDaftarPegawai() {
+            const tersimpan = localStorage.getItem(STORAGE_KEY);
+            if (!tersimpan) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(dataAwal50));
+                return dataAwal50;
+            }
+            return JSON.parse(tersimpan);
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const daftar = getDaftarPegawai();
+
+            const total = daftar.length;
+            const tetap = daftar.filter((p) => p.status === "Tetap").length;
+            const kontrak = daftar.filter((p) => p.status === "Kontrak").length;
+
+            document.getElementById("totalPegawai").textContent = total;
+            document.getElementById("pegawaiTetap").textContent = tetap;
+            document.getElementById("pegawaiKontrak").textContent = kontrak;
+
+            // Tampilkan 5 pegawai terbaru di tabel dashboard (jika ada tambahan baru, muncul di atas)
+            const terbaru = daftar.length > 50
+                ? daftar.slice(-5).reverse()
+                : daftar.slice(0, 5);
+
+            const tbody = document.getElementById("tbodyPegawaiBaru");
+            tbody.innerHTML = terbaru.map((p) => `
+                <tr>
+                    <td>${p.nip}</td>
+                    <td>${p.nama}</td>
+                    <td>${p.jabatan}</td>
+                    <td>${p.unit}</td>
+                    <td><span class="badge ${p.status === "Tetap" ? "tetap" : "kontrak"}">${p.status}</span></td>
+                </tr>
+            `).join("");
+        });
+    </script>
+</body>
+</html>
