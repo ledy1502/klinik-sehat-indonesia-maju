@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Pegawai - SIMPEG Klinik Pratama Sehat</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .form-section-heading {
+            margin: 18px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #cbd5e1;
+            font-size: 14px;
+            font-weight: 700;
+            color: #1d4ed8;
+            text-transform: uppercase;
+        }
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
@@ -30,60 +46,111 @@
 
             <section class="content-box">
                 <div class="box-header">
-                    <h2>Formulir Data Pegawai</h2>
+                    <h2>Formulir Data Personil & Profil Pegawai</h2>
                     <a href="pegawai.html" class="btn">Kembali</a>
                 </div>
 
                 <form id="formTambahPegawai">
-                    <div class="form-group">
-                        <label for="nip">NIP (Otomatis)</label>
-                        <input type="text" id="nip" required>
+                    <div class="form-section-heading">1. Data Personil</div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="nip">NIP (Otomatis)</label>
+                            <input type="text" id="nip" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap & Gelar</label>
+                            <input type="text" id="nama" placeholder="Contoh: dr. Clara Bella" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jk">Jenis Kelamin</label>
+                            <select id="jk" required>
+                                <option value="Perempuan">Perempuan</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ttl">Tempat, Tanggal Lahir</label>
+                            <input type="text" id="ttl" placeholder="Contoh: Kupang, 15-05-1996" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telp">No. Telepon / WhatsApp</label>
+                            <input type="text" id="telp" placeholder="Contoh: 0812-3456-7899" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Contoh: clara.bella@klinikpratamasehat.id" required>
+                        </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="nama">Nama Lengkap & Gelar</label>
-                        <input type="text" id="nama" placeholder="Contoh: dr. Clara Bella" required>
+                        <label for="alamat">Alamat Domisili</label>
+                        <input type="text" id="alamat" placeholder="Contoh: Jl. El Tari No. 24, Kota Kupang" required>
                     </div>
 
-                    <div class="form-group">
-                        <label for="jk">Jenis Kelamin</label>
-                        <select id="jk" required>
-                            <option value="Perempuan">Perempuan</option>
-                            <option value="Laki-laki">Laki-laki</option>
-                        </select>
-                    </div>
+                    <div class="form-section-heading">2. Profil Khusus Kepegawaian Klinik</div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="jabatan">Jabatan</label>
+                            <input type="text" id="jabatan" placeholder="Contoh: Dokter Umum / Perawat / Bidan" required>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="jabatan">Jabatan</label>
-                        <input type="text" id="jabatan" placeholder="Contoh: Dokter Umum / Perawat / Bidan" required>
-                    </div>
+                        <div class="form-group">
+                            <label for="unit">Unit Kerja / Poli</label>
+                            <select id="unit" required>
+                                <option value="Poli Umum">Poli Umum</option>
+                                <option value="Poli Gigi">Poli Gigi</option>
+                                <option value="Poli KIA">Poli KIA</option>
+                                <option value="UGD">UGD</option>
+                                <option value="Instalasi Farmasi">Instalasi Farmasi</option>
+                                <option value="Laboratorium">Laboratorium</option>
+                                <option value="Rekam Medis">Rekam Medis</option>
+                                <option value="Pendaftaran & Kasir">Pendaftaran & Kasir</option>
+                                <option value="Keuangan & HRD">Keuangan & HRD</option>
+                                <option value="Rawat Jalan">Rawat Jalan</option>
+                            </select>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="unit">Unit Kerja / Poli</label>
-                        <select id="unit" required>
-                            <option value="Poli Umum">Poli Umum</option>
-                            <option value="Poli Gigi">Poli Gigi</option>
-                            <option value="Poli KIA">Poli KIA</option>
-                            <option value="UGD">UGD</option>
-                            <option value="Instalasi Farmasi">Instalasi Farmasi</option>
-                            <option value="Laboratorium">Laboratorium</option>
-                            <option value="Rekam Medis">Rekam Medis</option>
-                            <option value="Pendaftaran & Kasir">Pendaftaran & Kasir</option>
-                            <option value="Keuangan & HRD">Keuangan & HRD</option>
-                        </select>
-                    </div>
+                        <div class="form-group">
+                            <label for="pendidikan">Pendidikan Terakhir</label>
+                            <input type="text" id="pendidikan" placeholder="Contoh: Profesi Dokter / D3 Keperawatan" required>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="telp">No. Telepon</label>
-                        <input type="text" id="telp" placeholder="Contoh: 0812-3456-7899" required>
-                    </div>
+                        <div class="form-group">
+                            <label for="noStr">No. STR / SIP / Sertifikasi</label>
+                            <input type="text" id="noStr" placeholder="Contoh: STR-DU-2026-2051 atau Non-Medis" required>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="status">Status Kepegawaian</label>
-                        <select id="status" required>
-                            <option value="Tetap">Tetap</option>
-                            <option value="Kontrak">Kontrak</option>
-                        </select>
+                        <div class="form-group">
+                            <label for="kompetensi">Spesialisasi / Kompetensi Utama</label>
+                            <input type="text" id="kompetensi" placeholder="Contoh: Pelayanan Medik Dasar & ACLS" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="shift">Jadwal Shift Utama</label>
+                            <select id="shift" required>
+                                <option value="Pagi (07.00 - 14.00)">Pagi (07.00 - 14.00)</option>
+                                <option value="Siang (14.00 - 21.00)">Siang (14.00 - 21.00)</option>
+                                <option value="Malam (21.00 - 07.00)">Malam (21.00 - 07.00)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tglGabung">Tanggal Bergabung</label>
+                            <input type="text" id="tglGabung" placeholder="Contoh: 30 November 2026" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="status">Status Kepegawaian</label>
+                            <select id="status" required>
+                                <option value="Tetap">Tetap</option>
+                                <option value="Kontrak">Kontrak</option>
+                            </select>
+                        </div>
                     </div>
 
                     <button type="submit" class="btn">Simpan Data Pegawai</button>
@@ -97,7 +164,7 @@
 
         document.addEventListener("DOMContentLoaded", function () {
             const daftar = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-            const nextNum = daftar.length + 1;
+            const nextNum = (daftar.length > 0 ? daftar.length : 50) + 1;
             document.getElementById("nip").value = "PEG-" + String(nextNum).padStart(3, "0");
 
             document.getElementById("formTambahPegawai").addEventListener("submit", function (e) {
@@ -107,17 +174,25 @@
                     nip: document.getElementById("nip").value.trim(),
                     nama: document.getElementById("nama").value.trim(),
                     jk: document.getElementById("jk").value,
+                    ttl: document.getElementById("ttl").value.trim(),
+                    telp: document.getElementById("telp").value.trim(),
+                    email: document.getElementById("email").value.trim(),
+                    alamat: document.getElementById("alamat").value.trim(),
                     jabatan: document.getElementById("jabatan").value.trim(),
                     unit: document.getElementById("unit").value,
-                    telp: document.getElementById("telp").value.trim(),
+                    pendidikan: document.getElementById("pendidikan").value.trim(),
+                    noStr: document.getElementById("noStr").value.trim(),
+                    kompetensi: document.getElementById("kompetensi").value.trim(),
+                    shift: document.getElementById("shift").value,
+                    tglGabung: document.getElementById("tglGabung").value.trim(),
                     status: document.getElementById("status").value
                 };
 
                 daftar.push(pegawaiBaru);
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(daftar));
 
-                alert("Data pegawai " + pegawaiBaru.nama + " berhasil ditambahkan! Total pegawai sekarang: " + daftar.length);
-                window.location.href = "index.html";
+                alert("Data personil & profil " + pegawaiBaru.nama + " berhasil disimpan! Total pegawai: " + daftar.length);
+                window.location.href = "pegawai.html";
             });
         });
     </script>
