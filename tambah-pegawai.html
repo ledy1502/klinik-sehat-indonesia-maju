@@ -17,68 +17,73 @@
                     <li><a href="pegawai.html">Data Pegawai</a></li>
                     <li><a href="tambah-pegawai.html" class="active">Tambah Pegawai</a></li>
                     <li><a href="absensi.html">Absensi & Shift</a></li>
+                    <li><a href="login.html">Logout</a></li>
                 </ul>
             </nav>
         </aside>
 
         <main class="main-content">
             <header>
-                <h1>Input Data Pegawai Baru</h1>
+                <h1>Tambah Pegawai Baru</h1>
                 <div class="user-info">Admin HRD</div>
             </header>
 
             <section class="content-box">
                 <div class="box-header">
-                    <h2>Formulir Registrasi Pegawai</h2>
+                    <h2>Formulir Data Pegawai</h2>
+                    <a href="pegawai.html" class="btn">Kembali</a>
                 </div>
-                <form action="pegawai.html">
+
+                <form id="formTambahPegawai">
                     <div class="form-group">
-                        <label for="nip">Nomor Induk Pegawai (NIP)</label>
-                        <input type="text" id="nip" placeholder="Contoh: PEG-006" required>
+                        <label for="nip">NIP (Otomatis)</label>
+                        <input type="text" id="nip" required>
                     </div>
 
                     <div class="form-group">
                         <label for="nama">Nama Lengkap & Gelar</label>
-                        <input type="text" id="nama" placeholder="Masukkan nama lengkap pegawai" required>
+                        <input type="text" id="nama" placeholder="Contoh: dr. Clara Bella" required>
                     </div>
 
                     <div class="form-group">
                         <label for="jk">Jenis Kelamin</label>
                         <select id="jk" required>
-                            <option value="">-- Pilih Jenis Kelamin --</option>
-                            <option value="Laki-laki">Laki-laki</option>
                             <option value="Perempuan">Perempuan</option>
+                            <option value="Laki-laki">Laki-laki</option>
                         </select>
                     </div>
 
                     <div class="form-group">
                         <label for="jabatan">Jabatan</label>
-                        <input type="text" id="jabatan" placeholder="Contoh: Dokter Gigi / Perawat / Admin" required>
+                        <input type="text" id="jabatan" placeholder="Contoh: Dokter Umum / Perawat / Bidan" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="unit">Unit Kerja / Divisi</label>
+                        <label for="unit">Unit Kerja / Poli</label>
                         <select id="unit" required>
-                            <option value="">-- Pilih Unit Kerja --</option>
                             <option value="Poli Umum">Poli Umum</option>
+                            <option value="Poli Gigi">Poli Gigi</option>
+                            <option value="Poli KIA">Poli KIA</option>
                             <option value="UGD">UGD</option>
                             <option value="Instalasi Farmasi">Instalasi Farmasi</option>
-                            <option value="Poli KIA">Poli KIA</option>
-                            <option value="Administrasi">Administrasi & Keuangan</option>
+                            <option value="Laboratorium">Laboratorium</option>
+                            <option value="Rekam Medis">Rekam Medis</option>
+                            <option value="Pendaftaran & Kasir">Pendaftaran & Kasir</option>
+                            <option value="Keuangan & HRD">Keuangan & HRD</option>
                         </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telp">No. Telepon</label>
+                        <input type="text" id="telp" placeholder="Contoh: 0812-3456-7899" required>
                     </div>
 
                     <div class="form-group">
                         <label for="status">Status Kepegawaian</label>
                         <select id="status" required>
-                            <option value="Tetap">Pegawai Tetap</option>
-                            <option value="Kontrak">Pegawai Kontrak</option>
+                            <option value="Tetap">Tetap</option>
+                            <option value="Kontrak">Kontrak</option>
                         </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="alamat">Alamat Domisili</label>
-                        <textarea id="alamat" rows="3" placeholder="Masukkan alamat lengkap"></textarea>
                     </div>
 
                     <button type="submit" class="btn">Simpan Data Pegawai</button>
@@ -86,5 +91,35 @@
             </section>
         </main>
     </div>
+
+    <script>
+        const STORAGE_KEY = "simpeg_klinik_pegawai_v1";
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const daftar = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            const nextNum = daftar.length + 1;
+            document.getElementById("nip").value = "PEG-" + String(nextNum).padStart(3, "0");
+
+            document.getElementById("formTambahPegawai").addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const pegawaiBaru = {
+                    nip: document.getElementById("nip").value.trim(),
+                    nama: document.getElementById("nama").value.trim(),
+                    jk: document.getElementById("jk").value,
+                    jabatan: document.getElementById("jabatan").value.trim(),
+                    unit: document.getElementById("unit").value,
+                    telp: document.getElementById("telp").value.trim(),
+                    status: document.getElementById("status").value
+                };
+
+                daftar.push(pegawaiBaru);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(daftar));
+
+                alert("Data pegawai " + pegawaiBaru.nama + " berhasil ditambahkan! Total pegawai sekarang: " + daftar.length);
+                window.location.href = "index.html";
+            });
+        });
+    </script>
 </body>
 </html>
