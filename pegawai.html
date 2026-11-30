@@ -3,8 +3,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Pegawai - SIMPEG Klinik Pratama Sehat</title>
+    <title>Data Pegawai & Profil - SIMPEG Klinik Pratama Sehat</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .search-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+        .search-input {
+            flex: 1;
+            min-width: 240px;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+        .search-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+        .filter-select {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #ffffff;
+            color: #1e293b;
+        }
+        .btn-detail {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 6px 11px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-detail:hover {
+            background: #dbeafe;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 24px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Modal Profil & Data Personil */
+        .profile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+        .profile-overlay.hidden {
+            display: none;
+        }
+        .profile-modal {
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 24px 28px;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+            box-sizing: border-box;
+        }
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+        }
+        .profile-header h3 {
+            margin: 0 0 4px;
+            font-size: 20px;
+            color: #0f172a;
+        }
+        .profile-header p {
+            margin: 0;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .btn-close-modal {
+            background: #f1f5f9;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            color: #334155;
+        }
+        .btn-close-modal:hover {
+            background: #e2e8f0;
+        }
+        .profile-section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #1d4ed8;
+            margin: 16px 0 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px 18px;
+        }
+        .profile-item {
+            background: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .profile-item span {
+            display: block;
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 3px;
+        }
+        .profile-item strong {
+            font-size: 13.5px;
+            color: #0f172a;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
@@ -17,6 +155,7 @@
                     <li><a href="pegawai.html" class="active">Data Pegawai</a></li>
                     <li><a href="tambah-pegawai.html">Tambah Pegawai</a></li>
                     <li><a href="absensi.html">Absensi & Shift</a></li>
+                    <li><a href="login.html">Logout</a></li>
                 </ul>
             </nav>
         </aside>
@@ -29,9 +168,40 @@
 
             <section class="content-box">
                 <div class="box-header">
-                    <h2>Daftar Pegawai Aktif (50 Pegawai)</h2>
+                    <h2 id="judulDaftarPegawai">Daftar Pegawai Aktif (50 Pegawai)</h2>
                     <a href="tambah-pegawai.html" class="btn">+ Tambah Pegawai</a>
                 </div>
+
+                <!-- Objek Pencarian & Filter -->
+                <div class="search-toolbar">
+                    <input
+                        type="text"
+                        id="inputCariPegawai"
+                        class="search-input"
+                        placeholder="Cari NIP, nama, jabatan, unit kerja, No. STR, atau spesialisasi..."
+                    />
+                    <select id="filterUnit" class="filter-select">
+                        <option value="">Semua Unit Kerja</option>
+                        <option value="Poli Umum">Poli Umum</option>
+                        <option value="Poli Gigi">Poli Gigi</option>
+                        <option value="Poli KIA">Poli KIA</option>
+                        <option value="UGD">UGD</option>
+                        <option value="Instalasi Farmasi">Instalasi Farmasi</option>
+                        <option value="Laboratorium">Laboratorium</option>
+                        <option value="Rekam Medis">Rekam Medis</option>
+                        <option value="Pendaftaran & Kasir">Pendaftaran & Kasir</option>
+                        <option value="Keuangan & HRD">Keuangan & HRD</option>
+                        <option value="Rawat Jalan">Rawat Jalan</option>
+                        <option value="Umum & Kebersihan">Umum & Kebersihan</option>
+                        <option value="Keamanan">Keamanan</option>
+                    </select>
+                    <select id="filterStatus" class="filter-select">
+                        <option value="">Semua Status</option>
+                        <option value="Tetap">Tetap</option>
+                        <option value="Kontrak">Kontrak</option>
+                    </select>
+                </div>
+
                 <table>
                     <thead>
                         <tr>
@@ -42,463 +212,312 @@
                             <th>Unit Kerja</th>
                             <th>No. Telepon</th>
                             <th>Status</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>PEG-001</td>
-                            <td>dr. Putri Gracia</td>
-                            <td>Perempuan</td>
-                            <td>Dokter Umum</td>
-                            <td>Poli Umum</td>
-                            <td>0812-3456-7890</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-002</td>
-                            <td>Ns. Ledy Oktavia, S.Kep</td>
-                            <td>Perempuan</td>
-                            <td>Perawat Pelaksana</td>
-                            <td>UGD</td>
-                            <td>0857-9270-0930</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-003</td>
-                            <td>apt. Odi Kase, S.Farm</td>
-                            <td>Laki-laki</td>
-                            <td>Apoteker</td>
-                            <td>Instalasi Farmasi</td>
-                            <td>0812-3456-7811</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-004</td>
-                            <td>Maria Goreti, A.Md.Keb</td>
-                            <td>Perempuan</td>
-                            <td>Bidan</td>
-                            <td>Poli KIA</td>
-                            <td>0821-4455-6677</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-005</td>
-                            <td>Yohanes Bosco</td>
-                            <td>Laki-laki</td>
-                            <td>Staf Administrasi</td>
-                            <td>Pendaftaran & Kasir</td>
-                            <td>0852-9988-7766</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-006</td>
-                            <td>dr. Hendra Wijaya</td>
-                            <td>Laki-laki</td>
-                            <td>Dokter Umum</td>
-                            <td>Poli Umum</td>
-                            <td>0813-2201-4410</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-007</td>
-                            <td>drg. Ratna Kusuma</td>
-                            <td>Perempuan</td>
-                            <td>Dokter Gigi</td>
-                            <td>Poli Gigi</td>
-                            <td>0812-8810-3321</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-008</td>
-                            <td>Ns. Sari Lestari, S.Kep</td>
-                            <td>Perempuan</td>
-                            <td>Perawat Pelaksana</td>
-                            <td>Poli Umum</td>
-                            <td>0853-4190-2214</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-009</td>
-                            <td>Ns. Budi Saputra, S.Kep</td>
-                            <td>Laki-laki</td>
-                            <td>Perawat Pelaksana</td>
-                            <td>UGD</td>
-                            <td>0821-7730-9182</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-010</td>
-                            <td>Mega Puspita, A.Md.Keb</td>
-                            <td>Perempuan</td>
-                            <td>Bidan</td>
-                            <td>Poli KIA</td>
-                            <td>0813-5509-1287</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-011</td>
-                            <td>apt. Dimas Pratama, S.Farm</td>
-                            <td>Laki-laki</td>
-                            <td>Apoteker</td>
-                            <td>Instalasi Farmasi</td>
-                            <td>0822-3019-4482</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-012</td>
-                            <td>Rina Nugroho, A.Md.Farm</td>
-                            <td>Perempuan</td>
-                            <td>Asisten Apoteker</td>
-                            <td>Instalasi Farmasi</td>
-                            <td>0856-8812-3094</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-013</td>
-                            <td>Fajar Hidayat, A.Md.AK</td>
-                            <td>Laki-laki</td>
-                            <td>Analis Kesehatan</td>
-                            <td>Laboratorium</td>
-                            <td>0812-9043-1128</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-014</td>
-                            <td>Wulan Maharani, A.Md.AK</td>
-                            <td>Perempuan</td>
-                            <td>Analis Kesehatan</td>
-                            <td>Laboratorium</td>
-                            <td>0857-3319-8840</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-015</td>
-                            <td>Agung Kurniawan</td>
-                            <td>Laki-laki</td>
-                            <td>Petugas Rekam Medis</td>
-                            <td>Rekam Medis</td>
-                            <td>0821-6094-7712</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-016</td>
-                            <td>Nadia Setyawati</td>
-                            <td>Perempuan</td>
-                            <td>Staf Administrasi</td>
-                            <td>Pendaftaran & Kasir</td>
-                            <td>0813-7741-2095</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-017</td>
-                            <td>Taufik Ramadhan</td>
-                            <td>Laki-laki</td>
-                            <td>Staf Keuangan</td>
-                            <td>Keuangan & HRD</td>
-                            <td>0852-1190-6634</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-018</td>
-                            <td>Yanti Anggraini, A.Md.Kep</td>
-                            <td>Perempuan</td>
-                            <td>Perawat Pelaksana</td>
-                            <td>Rawat Jalan</td>
-                            <td>0812-4490-8821</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-019</td>
-                            <td>Rizky Permana, A.Md.Kep</td>
-                            <td>Laki-laki</td>
-                            <td>Perawat Pelaksana</td>
-                            <td>UGD</td>
-                            <td>0858-2041-9930</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-020</td>
-                            <td>Ayu Utami, A.Md.Keb</td>
-                            <td>Perempuan</td>
-                            <td>Bidan</td>
-                            <td>Poli KIA</td>
-                            <td>0823-9104-5529</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-021</td>
-                            <td>Wahyu Santoso</td>
-                            <td>Laki-laki</td>
-                            <td>Petugas Kebersihan</td>
-                            <td>Umum & Kebersihan</td>
-                            <td>0812-6671-3048</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-022</td>
-                            <td>Melani Susanti</td>
-                            <td>Perempuan</td>
-                            <td>Petugas Kebersihan</td>
-                            <td>Umum & Kebersihan</td>
-                            <td>0857-4902-1183</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-023</td>
-                            <td>Dian Pratiwi, A.Md.Farm</td>
-                            <td>Perempuan</td>
-                            <td>Asisten Apoteker</td>
-                            <td>Instalasi Farmasi</td>
-                            <td>0821-8840-2261</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-024</td>
-                            <td>Arif Rahman</td>
-                            <td>Laki-laki</td>
-                            <td>Petugas Keamanan</td>
-                            <td>Keamanan</td>
-                            <td>0813-3098-7745</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-025</td>
-                            <td>Citra Wulandari</td>
-                            <td>Perempuan</td>
-                            <td>Petugas Rekam Medis</td>
-                            <td>Rekam Medis</td>
-                            <td>0852-7741-9023</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-026</td>
-                            <td>dr. Bayu Laksono</td>
-                            <td>Laki-laki</td>
-                            <td>Dokter Umum</td>
-                            <td>Poli Umum</td>
-                            <td>0812-1908-4456</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-027</td>
-                            <td>Putri Handayani, A.Md.Kep</td>
-                            <td>Perempuan</td>
-                            <td>Perawat Pelaksana</td>
-                            <td>Poli Gigi</td>
-                            <td>0856-9012-3347</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-028</td>
-                            <td>Eko Prasetyo</td>
-                            <td>Laki-laki</td>
-                            <td>Staf Administrasi</td>
-                            <td>Pendaftaran & Kasir</td>
-                            <td>0822-6619-0084</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-029</td>
-                            <td>drg. Kevin Wijaya</td>
-                            <td>Laki-laki</td>
-                            <td>Dokter Gigi</td>
-                            <td>Poli Gigi</td>
-                            <td>0813-8821-5509</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-030</td>
-                            <td>Dewi Kartika, A.Md.Keb</td>
-                            <td>Perempuan</td>
-                            <td>Bidan</td>
-                            <td>Poli KIA</td>
-                            <td>0857-1102-8849</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-031</td>
-                            <td>Ilham Mahendra, A.Md.AK</td>
-                            <td>Laki-laki</td>
-                            <td>Analis Kesehatan</td>
-                            <td>Laboratorium</td>
-                            <td>0821-3349-1120</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-032</td>
-                            <td>Siti Rahmawati</td>
-                            <td>Perempuan</td>
-                            <td>Staf Administrasi</td>
-                            <td>Pendaftaran & Kasir</td>
-                            <td>0812-7710-9943</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-033</td>
-                            <td>Bagus Firmansyah, A.Md.Kep</td>
-                            <td>Laki-laki</td>
-                            <td>Perawat Pelaksana</td>
-                            <td>UGD</td>
-                            <td>0853-9901-4428</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-034</td>
-                            <td>Nurul Hidayah, A.Md.Farm</td>
-                            <td>Perempuan</td>
-                            <td>Asisten Apoteker</td>
-                            <td>Instalasi Farmasi</td>
-                            <td>0823-4410-8872</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-035</td>
-                            <td>Rendi Setiawan</td>
-                            <td>Laki-laki</td>
-                            <td>Petugas Keamanan</td>
-                            <td>Keamanan</td>
-                            <td>0812-5541-2290</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-036</td>
-                            <td>Lina Marlina</td>
-                            <td>Perempuan</td>
-                            <td>Petugas Rekam Medis</td>
-                            <td>Rekam Medis</td>
-                            <td>0857-6620-3381</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-037</td>
-                            <td>dr. Anisa Rahma</td>
-                            <td>Perempuan</td>
-                            <td>Dokter Umum</td>
-                            <td>Poli Umum</td>
-                            <td>0813-1129-6604</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-038</td>
-                            <td>Dodi Ardiansyah</td>
-                            <td>Laki-laki</td>
-                            <td>Petugas Kebersihan</td>
-                            <td>Umum & Kebersihan</td>
-                            <td>0821-9087-3312</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-039</td>
-                            <td>Maya Oktaviani, A.Md.Kep</td>
-                            <td>Perempuan</td>
-                            <td>Perawat Pelaksana</td>
-                            <td>Rawat Jalan</td>
-                            <td>0852-4419-7708</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-040</td>
-                            <td>Galih Prakoso</td>
-                            <td>Laki-laki</td>
-                            <td>Staf Keuangan</td>
-                            <td>Keuangan & HRD</td>
-                            <td>0812-3380-1194</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-041</td>
-                            <td>Klara Angelina, A.Md.Keb</td>
-                            <td>Perempuan</td>
-                            <td>Bidan</td>
-                            <td>Poli KIA</td>
-                            <td>0822-7740-5519</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-042</td>
-                            <td>Fikri Haikal, A.Md.AK</td>
-                            <td>Laki-laki</td>
-                            <td>Analis Kesehatan</td>
-                            <td>Laboratorium</td>
-                            <td>0856-1190-8832</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-043</td>
-                            <td>Novianti Sari</td>
-                            <td>Perempuan</td>
-                            <td>Staf Administrasi</td>
-                            <td>Pendaftaran & Kasir</td>
-                            <td>0813-6602-4418</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-044</td>
-                            <td>Reza Pahlevi, A.Md.Kep</td>
-                            <td>Laki-laki</td>
-                            <td>Perawat Pelaksana</td>
-                            <td>UGD</td>
-                            <td>0821-5520-9914</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-045</td>
-                            <td>Shinta Damayanti, A.Md.Farm</td>
-                            <td>Perempuan</td>
-                            <td>Asisten Apoteker</td>
-                            <td>Instalasi Farmasi</td>
-                            <td>0857-8831-2209</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-046</td>
-                            <td>Antonius Bria</td>
-                            <td>Laki-laki</td>
-                            <td>Petugas Keamanan</td>
-                            <td>Keamanan</td>
-                            <td>0812-9910-6647</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-047</td>
-                            <td>Yuliana Tallo</td>
-                            <td>Perempuan</td>
-                            <td>Petugas Rekam Medis</td>
-                            <td>Rekam Medis</td>
-                            <td>0823-1180-7725</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-048</td>
-                            <td>Bima Sakti, A.Md.Kep</td>
-                            <td>Laki-laki</td>
-                            <td>Perawat Pelaksana</td>
-                            <td>Poli Umum</td>
-                            <td>0852-3309-8816</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-049</td>
-                            <td>Veronika Dhae, A.Md.Keb</td>
-                            <td>Perempuan</td>
-                            <td>Bidan</td>
-                            <td>Poli KIA</td>
-                            <td>0813-4421-0098</td>
-                            <td><span class="badge tetap">Tetap</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-050</td>
-                            <td>Samuel Neno</td>
-                            <td>Laki-laki</td>
-                            <td>Petugas Kebersihan</td>
-                            <td>Umum & Kebersihan</td>
-                            <td>0821-2290-4461</td>
-                            <td><span class="badge kontrak">Kontrak</span></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="tbodyPegawai"></tbody>
                 </table>
             </section>
         </main>
     </div>
+
+    <!-- Modal Data Personil & Profil Khusus -->
+    <div id="profileOverlay" class="profile-overlay hidden">
+        <div class="profile-modal">
+            <div class="profile-header">
+                <div>
+                    <h3 id="modalNama">Nama Pegawai</h3>
+                    <p id="modalSubjudul">NIP • Jabatan • Unit Kerja</p>
+                </div>
+                <button type="button" id="btnCloseProfile" class="btn-close-modal" title="Tutup">&times;</button>
+            </div>
+
+            <div class="profile-section-title">A. Data Personil</div>
+            <div class="profile-grid">
+                <div class="profile-item"><span>NIP</span><strong id="detNip">-</strong></div>
+                <div class="profile-item"><span>Jenis Kelamin</span><strong id="detJk">-</strong></div>
+                <div class="profile-item"><span>Tempat, Tanggal Lahir</span><strong id="detTtl">-</strong></div>
+                <div class="profile-item"><span>No. Telepon / WhatsApp</span><strong id="detTelp">-</strong></div>
+                <div class="profile-item"><span>Email Resmi</span><strong id="detEmail">-</strong></div>
+                <div class="profile-item"><span>Alamat Domisili</span><strong id="detAlamat">-</strong></div>
+            </div>
+
+            <div class="profile-section-title">B. Profil Khusus Kepegawaian Klinik</div>
+            <div class="profile-grid">
+                <div class="profile-item"><span>Unit Kerja / Poli</span><strong id="detUnit">-</strong></div>
+                <div class="profile-item"><span>Jabatan Fungsional</span><strong id="detJabatan">-</strong></div>
+                <div class="profile-item"><span>Pendidikan Terakhir</span><strong id="detPendidikan">-</strong></div>
+                <div class="profile-item"><span>No. STR / SIP / Sertifikasi</span><strong id="detStr">-</strong></div>
+                <div class="profile-item"><span>Spesialisasi / Kompetensi</span><strong id="detKompetensi">-</strong></div>
+                <div class="profile-item"><span>Shift Utama & Tgl Bergabung</span><strong id="detShiftGabung">-</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = "simpeg_klinik_pegawai_v1";
+        const LOGIN_KEY = "simpeg_klinik_login_v1";
+
+        const base50 = [
+            { nip: "PEG-001", nama: "dr. Putri Gracia", jk: "Perempuan", jabatan: "Dokter Umum", unit: "Poli Umum", telp: "0812-3456-7890", status: "Tetap" },
+            { nip: "PEG-002", nama: "Ns. Ledy Oktavia, S.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0857-9270-0930", status: "Tetap" },
+            { nip: "PEG-003", nama: "apt. Odi Kase, S.Farm", jk: "Laki-laki", jabatan: "Apoteker", unit: "Instalasi Farmasi", telp: "0812-3456-7811", status: "Kontrak" },
+            { nip: "PEG-004", nama: "Maria Goreti, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0821-4455-6677", status: "Tetap" },
+            { nip: "PEG-005", nama: "Yohanes Bosco", jk: "Laki-laki", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0852-9988-7766", status: "Kontrak" },
+            { nip: "PEG-006", nama: "dr. Hendra Wijaya", jk: "Laki-laki", jabatan: "Dokter Umum", unit: "Poli Umum", telp: "0813-2201-4410", status: "Tetap" },
+            { nip: "PEG-007", nama: "drg. Ratna Kusuma", jk: "Perempuan", jabatan: "Dokter Gigi", unit: "Poli Gigi", telp: "0812-8810-3321", status: "Tetap" },
+            { nip: "PEG-008", nama: "Ns. Sari Lestari, S.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "Poli Umum", telp: "0853-4190-2214", status: "Tetap" },
+            { nip: "PEG-009", nama: "Ns. Budi Saputra, S.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0821-7730-9182", status: "Kontrak" },
+            { nip: "PEG-010", nama: "Mega Puspita, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0813-5509-1287", status: "Tetap" },
+            { nip: "PEG-011", nama: "apt. Dimas Pratama, S.Farm", jk: "Laki-laki", jabatan: "Apoteker", unit: "Instalasi Farmasi", telp: "0822-3019-4482", status: "Tetap" },
+            { nip: "PEG-012", nama: "Rina Nugroho, A.Md.Farm", jk: "Perempuan", jabatan: "Asisten Apoteker", unit: "Instalasi Farmasi", telp: "0856-8812-3094", status: "Kontrak" },
+            { nip: "PEG-013", nama: "Fajar Hidayat, A.Md.AK", jk: "Laki-laki", jabatan: "Analis Kesehatan", unit: "Laboratorium", telp: "0812-9043-1128", status: "Tetap" },
+            { nip: "PEG-014", nama: "Wulan Maharani, A.Md.AK", jk: "Perempuan", jabatan: "Analis Kesehatan", unit: "Laboratorium", telp: "0857-3319-8840", status: "Kontrak" },
+            { nip: "PEG-015", nama: "Agung Kurniawan", jk: "Laki-laki", jabatan: "Petugas Rekam Medis", unit: "Rekam Medis", telp: "0821-6094-7712", status: "Tetap" },
+            { nip: "PEG-016", nama: "Nadia Setyawati", jk: "Perempuan", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0813-7741-2095", status: "Kontrak" },
+            { nip: "PEG-017", nama: "Taufik Ramadhan", jk: "Laki-laki", jabatan: "Staf Keuangan", unit: "Keuangan & HRD", telp: "0852-1190-6634", status: "Tetap" },
+            { nip: "PEG-018", nama: "Yanti Anggraini, A.Md.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "Rawat Jalan", telp: "0812-4490-8821", status: "Tetap" },
+            { nip: "PEG-019", nama: "Rizky Permana, A.Md.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0858-2041-9930", status: "Kontrak" },
+            { nip: "PEG-020", nama: "Ayu Utami, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0823-9104-5529", status: "Tetap" },
+            { nip: "PEG-021", nama: "Wahyu Santoso", jk: "Laki-laki", jabatan: "Petugas Kebersihan", unit: "Umum & Kebersihan", telp: "0812-6671-3048", status: "Kontrak" },
+            { nip: "PEG-022", nama: "Melani Susanti", jk: "Perempuan", jabatan: "Petugas Kebersihan", unit: "Umum & Kebersihan", telp: "0857-4902-1183", status: "Kontrak" },
+            { nip: "PEG-023", nama: "Dian Pratiwi, A.Md.Farm", jk: "Perempuan", jabatan: "Asisten Apoteker", unit: "Instalasi Farmasi", telp: "0821-8840-2261", status: "Tetap" },
+            { nip: "PEG-024", nama: "Arif Rahman", jk: "Laki-laki", jabatan: "Petugas Keamanan", unit: "Keamanan", telp: "0813-3098-7745", status: "Tetap" },
+            { nip: "PEG-025", nama: "Citra Wulandari", jk: "Perempuan", jabatan: "Petugas Rekam Medis", unit: "Rekam Medis", telp: "0852-7741-9023", status: "Kontrak" },
+            { nip: "PEG-026", nama: "dr. Bayu Laksono", jk: "Laki-laki", jabatan: "Dokter Umum", unit: "Poli Umum", telp: "0812-1908-4456", status: "Tetap" },
+            { nip: "PEG-027", nama: "Putri Handayani, A.Md.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "Poli Gigi", telp: "0856-9012-3347", status: "Tetap" },
+            { nip: "PEG-028", nama: "Eko Prasetyo", jk: "Laki-laki", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0822-6619-0084", status: "Kontrak" },
+            { nip: "PEG-029", nama: "drg. Kevin Wijaya", jk: "Laki-laki", jabatan: "Dokter Gigi", unit: "Poli Gigi", telp: "0813-8821-5509", status: "Tetap" },
+            { nip: "PEG-030", nama: "Dewi Kartika, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0857-1102-8849", status: "Kontrak" },
+            { nip: "PEG-031", nama: "Ilham Mahendra, A.Md.AK", jk: "Laki-laki", jabatan: "Analis Kesehatan", unit: "Laboratorium", telp: "0821-3349-1120", status: "Tetap" },
+            { nip: "PEG-032", nama: "Siti Rahmawati", jk: "Perempuan", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0812-7710-9943", status: "Tetap" },
+            { nip: "PEG-033", nama: "Bagus Firmansyah, A.Md.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0853-9901-4428", status: "Kontrak" },
+            { nip: "PEG-034", nama: "Nurul Hidayah, A.Md.Farm", jk: "Perempuan", jabatan: "Asisten Apoteker", unit: "Instalasi Farmasi", telp: "0823-4410-8872", status: "Tetap" },
+            { nip: "PEG-035", nama: "Rendi Setiawan", jk: "Laki-laki", jabatan: "Petugas Keamanan", unit: "Keamanan", telp: "0812-5541-2290", status: "Kontrak" },
+            { nip: "PEG-036", nama: "Lina Marlina", jk: "Perempuan", jabatan: "Petugas Rekam Medis", unit: "Rekam Medis", telp: "0857-6620-3381", status: "Tetap" },
+            { nip: "PEG-037", nama: "dr. Anisa Rahma", jk: "Perempuan", jabatan: "Dokter Umum", unit: "Poli Umum", telp: "0813-1129-6604", status: "Tetap" },
+            { nip: "PEG-038", nama: "Dodi Ardiansyah", jk: "Laki-laki", jabatan: "Petugas Kebersihan", unit: "Umum & Kebersihan", telp: "0821-9087-3312", status: "Kontrak" },
+            { nip: "PEG-039", nama: "Maya Oktaviani, A.Md.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "Rawat Jalan", telp: "0852-4419-7708", status: "Tetap" },
+            { nip: "PEG-040", nama: "Galih Prakoso", jk: "Laki-laki", jabatan: "Staf Keuangan", unit: "Keuangan & HRD", telp: "0812-3380-1194", status: "Tetap" },
+            { nip: "PEG-041", nama: "Klara Angelina, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0822-7740-5519", status: "Kontrak" },
+            { nip: "PEG-042", nama: "Fikri Haikal, A.Md.AK", jk: "Laki-laki", jabatan: "Analis Kesehatan", unit: "Laboratorium", telp: "0856-1190-8832", status: "Tetap" },
+            { nip: "PEG-043", nama: "Novianti Sari", jk: "Perempuan", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0813-6602-4418", status: "Kontrak" },
+            { nip: "PEG-044", nama: "Reza Pahlevi, A.Md.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0821-5520-9914", status: "Tetap" },
+            { nip: "PEG-045", nama: "Shinta Damayanti, A.Md.Farm", jk: "Perempuan", jabatan: "Asisten Apoteker", unit: "Instalasi Farmasi", telp: "0857-8831-2209", status: "Kontrak" },
+            { nip: "PEG-046", nama: "Antonius Bria", jk: "Laki-laki", jabatan: "Petugas Keamanan", unit: "Keamanan", telp: "0812-9910-6647", status: "Tetap" },
+            { nip: "PEG-047", nama: "Yuliana Tallo", jk: "Perempuan", jabatan: "Petugas Rekam Medis", unit: "Rekam Medis", telp: "0823-1180-7725", status: "Tetap" },
+            { nip: "PEG-048", nama: "Bima Sakti, A.Md.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "Poli Umum", telp: "0852-3309-8816", status: "Kontrak" },
+            { nip: "PEG-049", nama: "Veronika Dhae, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0813-4421-0098", status: "Tetap" },
+            { nip: "PEG-050", nama: "Samuel Neno", jk: "Laki-laki", jabatan: "Petugas Kebersihan", unit: "Umum & Kebersihan", telp: "0821-2290-4461", status: "Kontrak" }
+        ];
+
+        const kotaLahir = ["Kupang", "Soe", "Kefamenanu", "Atambua", "Ende", "Maumere", "Waingapu", "Larantuka"];
+        const namaJalan = ["Jl. El Tari No.", "Jl. Sudirman No.", "Jl. Frans Seda No.", "Jl. Timor Raya Km.", "Jl. Perintis Kemerdekaan No.", "Jl. W.J. Lalamentik No."];
+        const daftarShift = ["Pagi (07.00 - 14.00)", "Siang (14.00 - 21.00)", "Malam (21.00 - 07.00)"];
+
+        function lengkapiProfilPegawai(p, idx) {
+            const num = idx + 1;
+            const slug = p.nama.toLowerCase().replace(/[^a-z0-9]+/g, ".").replace(/^\.|\.$/g, "");
+            const jbt = (p.jabatan || "").toLowerCase();
+
+            let pendidikan = "SMA / SMK";
+            let noStr = "Non-Medis (Sertifikat Internal Klinik)";
+            let kompetensi = "Pelayanan Operasional & Administrasi Klinik";
+
+            if (jbt.includes("dokter gigi")) {
+                pendidikan = "Profesi Dokter Gigi (drg.)";
+                noStr = `STR-DG-2026-${String(1000 + num)}`;
+                kompetensi = "Konservasi Gigi, Bedah Mulut Minor & Kesehatan Gigi Anak";
+            } else if (jbt.includes("dokter")) {
+                pendidikan = "Profesi Dokter Umum (dr.)";
+                noStr = `STR-DU-2026-${String(2000 + num)}`;
+                kompetensi = "Pelayanan Medik Dasar, ACLS & Penanganan Kegawatdaruratan";
+            } else if (jbt.includes("perawat")) {
+                pendidikan = p.nama.includes("S.Kep") ? "S1 Keperawatan + Ners" : "D3 Keperawatan";
+                noStr = `STR-PRW-2026-${String(3000 + num)}`;
+                kompetensi = "BTCLS, Triase Gawat Darurat & Asuhan Keperawatan Rawat Jalan";
+            } else if (jbt.includes("bidan")) {
+                pendidikan = "D3 Kebidanan";
+                noStr = `STR-BDN-2026-${String(4000 + num)}`;
+                kompetensi = "Asuhan Persalinan Normal (APN), ANC/PNC & Kesehatan Ibu Anak";
+            } else if (jbt.includes("apoteker") && !jbt.includes("asisten")) {
+                pendidikan = "Profesi Apoteker (apt.)";
+                noStr = `STRA-2026-${String(5000 + num)}`;
+                kompetensi = "Manajemen Farmasi Klinis, Konseling Obat & Pengelolaan Sediaan";
+            } else if (jbt.includes("asisten apoteker")) {
+                pendidikan = "D3 Farmasi";
+                noStr = `STRTTK-2026-${String(6000 + num)}`;
+                kompetensi = "Peracikan Resep, Kontrol Stok Obat & Distribusi Farmasi";
+            } else if (jbt.includes("analis")) {
+                pendidikan = "D3 Teknologi Laboratorium Medik";
+                noStr = `STR-TLM-2026-${String(7000 + num)}`;
+                kompetensi = "Hematologi, Kimia Klinik, Urinalisis & Flebotomi";
+            } else if (jbt.includes("rekam medis")) {
+                pendidikan = "D3 Rekam Medis & Informasi Kesehatan";
+                noStr = `STR-RMIK-2026-${String(8000 + num)}`;
+                kompetensi = "Koding ICD-10, Pengelolaan Berkas Medis & Sistem Informasi Klinik";
+            } else if (jbt.includes("keuangan") || jbt.includes("administrasi")) {
+                pendidikan = "S1 Manajemen / Akuntansi";
+                kompetensi = "Administrasi Pasien, Klaim BPJS & Pelaporan Keuangan Klinik";
+            }
+
+            const tgl = String((num % 27) + 1).padStart(2, "0");
+            const bln = String((num % 12) + 1).padStart(2, "0");
+            const thn = 1986 + (num % 14);
+            const blnGabung = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"][num % 12];
+
+            return {
+                ...p,
+                ttl: p.ttl || `${kotaLahir[num % kotaLahir.length]}, ${tgl}-${bln}-${thn}`,
+                email: p.email || `${slug}@klinikpratamasehat.id`,
+                alamat: p.alamat || `${namaJalan[num % namaJalan.length]} ${10 + num}, Kota Kupang`,
+                pendidikan: p.pendidikan || pendidikan,
+                noStr: p.noStr || noStr,
+                kompetensi: p.kompetensi || kompetensi,
+                shift: p.shift || daftarShift[num % daftarShift.length],
+                tglGabung: p.tglGabung || `${(num % 25) + 1} ${blnGabung} ${2021 + (num % 5)}`
+            };
+        }
+
+        let semuaPegawai = [];
+
+        function muatSemuaDataPegawai() {
+            let tersimpan = [];
+            try {
+                tersimpan = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            } catch (_) {
+                tersimpan = [];
+            }
+
+            if (!Array.isArray(tersimpan) || tersimpan.length === 0) {
+                tersimpan = base50;
+            }
+
+            semuaPegawai = tersimpan.map((item, idx) => lengkapiProfilPegawai(item, idx));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(semuaPegawai));
+        }
+
+        function renderTabelPegawai(daftarTampil) {
+            const tbody = document.getElementById("tbodyPegawai");
+            const judul = document.getElementById("judulDaftarPegawai");
+
+            judul.textContent = `Daftar Pegawai Aktif (${daftarTampil.length} dari ${semuaPegawai.length} Pegawai)`;
+
+            if (daftarTampil.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="empty-state">
+                            Data pegawai tidak ditemukan untuk kata kunci / filter tersebut.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = daftarTampil.map((p) => {
+                const badgeClass = p.status === "Kontrak" ? "kontrak" : "tetap";
+                return `
+                    <tr>
+                        <td>${p.nip}</td>
+                        <td>${p.nama}</td>
+                        <td>${p.jk || "-"}</td>
+                        <td>${p.jabatan}</td>
+                        <td>${p.unit}</td>
+                        <td>${p.telp || "-"}</td>
+                        <td><span class="badge ${badgeClass}">${p.status}</span></td>
+                        <td>
+                            <button type="button" class="btn-detail" onclick="bukaProfilPegawai('${p.nip}')">
+                                Profil & Personil
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function terapkanPencarian() {
+            const keyword = document.getElementById("inputCariPegawai").value.toLowerCase().trim();
+            const unitFilter = document.getElementById("filterUnit").value;
+            const statusFilter = document.getElementById("filterStatus").value;
+
+            const hasil = semuaPegawai.filter((p) => {
+                const cocokKata =
+                    !keyword ||
+                    (p.nip && p.nip.toLowerCase().includes(keyword)) ||
+                    (p.nama && p.nama.toLowerCase().includes(keyword)) ||
+                    (p.jabatan && p.jabatan.toLowerCase().includes(keyword)) ||
+                    (p.unit && p.unit.toLowerCase().includes(keyword)) ||
+                    (p.noStr && p.noStr.toLowerCase().includes(keyword)) ||
+                    (p.kompetensi && p.kompetensi.toLowerCase().includes(keyword)) ||
+                    (p.alamat && p.alamat.toLowerCase().includes(keyword));
+
+                const cocokUnit = !unitFilter || p.unit === unitFilter;
+                const cocokStatus = !statusFilter || p.status === statusFilter;
+
+                return cocokKata && cocokUnit && cocokStatus;
+            });
+
+            renderTabelPegawai(hasil);
+        }
+
+        function bukaProfilPegawai(nip) {
+            const p = semuaPegawai.find((item) => item.nip === nip);
+            if (!p) return;
+
+            document.getElementById("modalNama").textContent = p.nama;
+            document.getElementById("modalSubjudul").textContent = `${p.nip} • ${p.jabatan} • ${p.unit} (${p.status})`;
+            document.getElementById("detNip").textContent = p.nip;
+            document.getElementById("detJk").textContent = p.jk || "-";
+            document.getElementById("detTtl").textContent = p.ttl || "-";
+            document.getElementById("detTelp").textContent = p.telp || "-";
+            document.getElementById("detEmail").textContent = p.email || "-";
+            document.getElementById("detAlamat").textContent = p.alamat || "-";
+            document.getElementById("detUnit").textContent = p.unit || "-";
+            document.getElementById("detJabatan").textContent = p.jabatan || "-";
+            document.getElementById("detPendidikan").textContent = p.pendidikan || "-";
+            document.getElementById("detStr").textContent = p.noStr || "-";
+            document.getElementById("detKompetensi").textContent = p.kompetensi || "-";
+            document.getElementById("detShiftGabung").textContent = `${p.shift || "-"} • Sejak ${p.tglGabung || "-"}`;
+
+            document.getElementById("profileOverlay").classList.remove("hidden");
+        }
+
+        function tampilkanInfoLogin() {
+            const rawLogin = localStorage.getItem(LOGIN_KEY);
+            const userInfoEl = document.querySelector(".user-info");
+            if (rawLogin && userInfoEl) {
+                try {
+                    const sesi = JSON.parse(rawLogin);
+                    if (sesi && sesi.username) {
+                        userInfoEl.textContent = `${sesi.role || "Admin HRD"} (${sesi.username})`;
+                    }
+                } catch (_) {}
+            }
+
+            document.querySelectorAll('a[href="login.html"]').forEach((link) => {
+                link.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    localStorage.removeItem(LOGIN_KEY);
+                    window.location.href = "login.html";
+                });
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            tampilkanInfoLogin();
+            muatSemuaDataPegawai();
+            renderTabelPegawai(semuaPegawai);
+
+            document.getElementById("inputCariPegawai").addEventListener("input", terapkanPencarian);
+            document.getElementById("filterUnit").addEventListener("change", terapkanPencarian);
+            document.getElementById("filterStatus").addEventListener("change", terapkanPencarian);
+
+            const overlay = document.getElementById("profileOverlay");
+            document.getElementById("btnCloseProfile").addEventListener("click", () => overlay.classList.add("hidden"));
+            overlay.addEventListener("click", (e) => {
+                if (e.target === overlay) overlay.classList.add("hidden");
+            });
+        });
+    </script>
 </body>
 </html>
