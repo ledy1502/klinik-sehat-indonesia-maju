@@ -5,8 +5,161 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - SIMPEG Klinik Pratama Sehat</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-sm {
+            padding: 7px 12px;
+            font-size: 13px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn-logout {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .btn-logout:hover {
+            background: #fecaca;
+        }
+        .btn-switch-login {
+            background: #e0f2fe;
+            color: #075985;
+        }
+        .btn-switch-login:hover {
+            background: #bae6fd;
+        }
+
+        /* Overlay Login di Dashboard */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+        .login-overlay.hidden {
+            display: none;
+        }
+        .login-modal {
+            width: 100%;
+            max-width: 400px;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 28px 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            box-sizing: border-box;
+        }
+        .login-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 18px;
+        }
+        .login-modal-header h2 {
+            margin: 0 0 4px;
+            font-size: 20px;
+            color: #0f172a;
+        }
+        .login-modal-header p {
+            margin: 0;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .btn-close-login {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            line-height: 1;
+            color: #64748b;
+            cursor: pointer;
+            padding: 2px 6px;
+        }
+        .btn-close-login:hover {
+            color: #0f172a;
+        }
+        .login-modal .form-group {
+            margin-bottom: 14px;
+        }
+        .login-modal label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+        }
+        .login-modal input,
+        .login-modal select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .login-modal .btn {
+            width: 100%;
+            text-align: center;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .login-error {
+            display: none;
+            margin-bottom: 12px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: #fee2e2;
+            color: #991b1b;
+            font-size: 13px;
+        }
+    </style>
 </head>
 <body>
+    <!-- Panel Login di Dashboard -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-modal">
+            <div class="login-modal-header">
+                <div>
+                    <h2>Login SIMPEG</h2>
+                    <p>Klinik Pratama Sehat</p>
+                </div>
+                <button type="button" id="btnCloseLogin" class="btn-close-login" title="Tutup">&times;</button>
+            </div>
+
+            <div id="loginError" class="login-error">Username dan password wajib diisi.</div>
+
+            <form id="dashboardLoginForm">
+                <div class="form-group">
+                    <label for="dashUsername">Username</label>
+                    <input type="text" id="dashUsername" placeholder="Contoh: admin.klinik" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dashPassword">Password</label>
+                    <input type="password" id="dashPassword" placeholder="Masukkan password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dashRole">Jabatan / Peran</label>
+                    <select id="dashRole">
+                        <option value="Admin HRD">Admin HRD</option>
+                        <option value="Kepala Klinik">Kepala Klinik</option>
+                        <option value="Staf Kepegawaian">Staf Kepegawaian</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Masuk ke Dashboard</button>
+            </form>
+        </div>
+    </div>
+
     <div class="container">
         <aside class="sidebar">
             <h2>SIMPEG</h2>
@@ -17,7 +170,7 @@
                     <li><a href="pegawai.html">Data Pegawai</a></li>
                     <li><a href="tambah-pegawai.html">Tambah Pegawai</a></li>
                     <li><a href="absensi.html">Absensi & Shift</a></li>
-                    <li><a href="login.html">Logout</a></li>
+                    <li><a href="#" id="menuLoginBtn">Login / Ganti Akun</a></li>
                 </ul>
             </nav>
         </aside>
@@ -25,7 +178,11 @@
         <main class="main-content">
             <header>
                 <h1>Dashboard Kepegawaian</h1>
-                <div class="user-info" id="userInfo">Admin HRD</div>
+                <div class="header-actions">
+                    <div class="user-info" id="userInfo">Admin HRD</div>
+                    <button type="button" id="btnOpenLogin" class="btn-sm btn-switch-login">Login</button>
+                    <button type="button" id="btnLogout" class="btn-sm btn-logout">Logout</button>
+                </div>
             </header>
 
             <section class="cards">
@@ -66,6 +223,7 @@
 
     <script>
         const STORAGE_KEY = "simpeg_klinik_pegawai_v1";
+        const LOGIN_KEY = "simpeg_klinik_login_v1";
 
         const dataAwal50 = [
             { nip: "PEG-001", nama: "dr. Putri Gracia", jk: "Perempuan", jabatan: "Dokter Umum", unit: "Poli Umum", telp: "0812-3456-7890", status: "Tetap" },
@@ -126,12 +284,38 @@
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(dataAwal50));
                 return dataAwal50;
             }
-            return JSON.parse(tersimpan);
+            try {
+                const parsed = JSON.parse(tersimpan);
+                return Array.isArray(parsed) && parsed.length > 0 ? parsed : dataAwal50;
+            } catch (_) {
+                return dataAwal50;
+            }
+        }
+
+        function updateStatusLoginUI() {
+            const userInfoEl = document.getElementById("userInfo");
+            const loginOverlay = document.getElementById("loginOverlay");
+            const rawLogin = localStorage.getItem(LOGIN_KEY);
+
+            if (rawLogin) {
+                try {
+                    const sesi = JSON.parse(rawLogin);
+                    if (sesi && sesi.username) {
+                        userInfoEl.textContent = `${sesi.role || "Admin HRD"} (${sesi.username})`;
+                        loginOverlay.classList.add("hidden");
+                        return;
+                    }
+                } catch (_) {}
+            }
+
+            userInfoEl.textContent = "Tamu (Belum Login)";
+            loginOverlay.classList.remove("hidden");
         }
 
         document.addEventListener("DOMContentLoaded", function () {
-            const daftar = getDaftarPegawai();
+            updateStatusLoginUI();
 
+            const daftar = getDaftarPegawai();
             const total = daftar.length;
             const tetap = daftar.filter((p) => p.status === "Tetap").length;
             const kontrak = daftar.filter((p) => p.status === "Kontrak").length;
@@ -140,7 +324,6 @@
             document.getElementById("pegawaiTetap").textContent = tetap;
             document.getElementById("pegawaiKontrak").textContent = kontrak;
 
-            // Tampilkan 5 pegawai terbaru di tabel dashboard (jika ada tambahan baru, muncul di atas)
             const terbaru = daftar.length > 50
                 ? daftar.slice(-5).reverse()
                 : daftar.slice(0, 5);
@@ -155,6 +338,52 @@
                     <td><span class="badge ${p.status === "Tetap" ? "tetap" : "kontrak"}">${p.status}</span></td>
                 </tr>
             `).join("");
+
+            const loginOverlay = document.getElementById("loginOverlay");
+            const loginForm = document.getElementById("dashboardLoginForm");
+            const loginError = document.getElementById("loginError");
+
+            document.getElementById("btnOpenLogin").addEventListener("click", function () {
+                loginError.style.display = "none";
+                loginOverlay.classList.remove("hidden");
+            });
+
+            document.getElementById("menuLoginBtn").addEventListener("click", function (e) {
+                e.preventDefault();
+                loginError.style.display = "none";
+                loginOverlay.classList.remove("hidden");
+            });
+
+            document.getElementById("btnCloseLogin").addEventListener("click", function () {
+                loginOverlay.classList.add("hidden");
+            });
+
+            loginForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const username = document.getElementById("dashUsername").value.trim();
+                const password = document.getElementById("dashPassword").value.trim();
+                const role = document.getElementById("dashRole").value;
+
+                if (!username || !password) {
+                    loginError.style.display = "block";
+                    return;
+                }
+
+                loginError.style.display = "none";
+                localStorage.setItem(LOGIN_KEY, JSON.stringify({
+                    username,
+                    role,
+                    loginAt: new Date().toISOString()
+                }));
+
+                updateStatusLoginUI();
+                loginForm.reset();
+            });
+
+            document.getElementById("btnLogout").addEventListener("click", function () {
+                localStorage.removeItem(LOGIN_KEY);
+                updateStatusLoginUI();
+            });
         });
     </script>
 </body>
