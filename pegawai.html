@@ -10,137 +10,260 @@
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
             align-items: center;
         }
+
         .search-input {
             flex: 1;
             min-width: 240px;
-            padding: 10px 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 14px;
-            outline: none;
         }
-        .search-input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-        }
+
         .filter-select {
-            padding: 10px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 14px;
-            background: #ffffff;
-            color: #1e293b;
+            min-width: 175px;
+            width: auto;
         }
+
         .btn-detail {
-            background: #eff6ff;
-            color: #1d4ed8;
-            border: 1px solid #bfdbfe;
-            padding: 6px 11px;
-            border-radius: 6px;
+            background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            color: #4c1d95;
+            border: 1px solid #c4b5fd;
+            padding: 7px 12px;
+            border-radius: 999px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
+            transition: all 0.18s ease;
         }
+
         .btn-detail:hover {
-            background: #dbeafe;
+            background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);
+            color: #ffffff;
+            border-color: transparent;
         }
+
         .empty-state {
             text-align: center;
-            padding: 24px;
+            padding: 28px 16px;
             color: #64748b;
             font-size: 14px;
         }
 
-        /* Modal Profil & Data Personil */
+        /* =========================================================
+           Modal Detail Pegawai (Data Personil & Profil Khusus)
+           ========================================================= */
+
         .profile-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.65);
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(3px);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
             z-index: 9999;
         }
+
         .profile-overlay.hidden {
             display: none;
         }
+
         .profile-modal {
             width: 100%;
-            max-width: 680px;
+            max-width: 780px;
             max-height: 90vh;
             overflow-y: auto;
+            overflow-x: hidden;
             background: #ffffff;
-            border-radius: 14px;
-            padding: 24px 28px;
-            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
-            box-sizing: border-box;
+            border-radius: 20px;
+            box-shadow: 0 28px 65px rgba(15, 23, 42, 0.38);
+            border: 1px solid #e2e8f0;
         }
-        .profile-header {
+
+        .profile-hero {
+            background: linear-gradient(120deg, #1e1b4b 0%, #3730a3 55%, #6d28d9 100%);
+            color: #ffffff;
+            padding: 22px 26px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 14px;
-            margin-bottom: 18px;
+            gap: 16px;
         }
-        .profile-header h3 {
+
+        .profile-hero-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .profile-avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            color: #06281e;
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
+        }
+
+        .profile-title-wrap {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .profile-title-wrap h3 {
             margin: 0 0 4px;
             font-size: 20px;
-            color: #0f172a;
+            font-weight: 800;
+            color: #ffffff;
+            overflow-wrap: anywhere;
         }
-        .profile-header p {
-            margin: 0;
+
+        .profile-title-wrap p {
+            margin: 0 0 8px;
             font-size: 13px;
-            color: #64748b;
+            color: #e0e7ff;
+            overflow-wrap: anywhere;
         }
+
         .btn-close-modal {
-            background: #f1f5f9;
-            border: none;
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            font-size: 18px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            font-size: 19px;
+            color: #ffffff;
             cursor: pointer;
-            color: #334155;
+            flex-shrink: 0;
+            transition: background 0.18s ease;
         }
+
         .btn-close-modal:hover {
-            background: #e2e8f0;
+            background: rgba(255, 255, 255, 0.25);
         }
+
+        .profile-body {
+            padding: 22px 26px 26px;
+        }
+
         .profile-section-title {
-            font-size: 13px;
-            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: #1d4ed8;
-            margin: 16px 0 10px;
-            padding-bottom: 4px;
-            border-bottom: 1px dashed #cbd5e1;
+            letter-spacing: 0.05em;
+            color: #5b21b6;
+            margin: 6px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1.5px solid #ede9fe;
         }
+
+        .profile-section-title.mt-section {
+            margin-top: 22px;
+        }
+
+        .profile-section-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            flex-shrink: 0;
+        }
+
         .profile-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 16px;
         }
+
         .profile-item {
             background: #f8fafc;
-            padding: 10px 12px;
-            border-radius: 8px;
+            padding: 12px 14px;
+            border-radius: 12px;
             border: 1px solid #e2e8f0;
+            min-width: 0;
+            transition: border-color 0.18s ease, background 0.18s ease;
         }
+
+        .profile-item:hover {
+            border-color: #c4b5fd;
+            background: #faf5ff;
+        }
+
+        .profile-item.full-width {
+            grid-column: 1 / -1;
+        }
+
         .profile-item span {
             display: block;
             font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
             color: #64748b;
-            margin-bottom: 3px;
+            margin-bottom: 4px;
         }
+
         .profile-item strong {
+            display: block;
             font-size: 13.5px;
+            font-weight: 700;
             color: #0f172a;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .profile-footer {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-copy-ringkasan {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-copy-ringkasan:hover {
+            background: #d1fae5;
+        }
+
+        @media (max-width: 640px) {
+            .profile-hero {
+                padding: 18px;
+            }
+
+            .profile-body {
+                padding: 18px;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -172,7 +295,6 @@
                     <a href="tambah-pegawai.html" class="btn">+ Tambah Pegawai</a>
                 </div>
 
-                <!-- Objek Pencarian & Filter -->
                 <div class="search-toolbar">
                     <input
                         type="text"
@@ -221,35 +343,54 @@
         </main>
     </div>
 
-    <!-- Modal Data Personil & Profil Khusus -->
+    <!-- Modal Detail Pegawai -->
     <div id="profileOverlay" class="profile-overlay hidden">
         <div class="profile-modal">
-            <div class="profile-header">
-                <div>
-                    <h3 id="modalNama">Nama Pegawai</h3>
-                    <p id="modalSubjudul">NIP • Jabatan • Unit Kerja</p>
+            <div class="profile-hero">
+                <div class="profile-hero-left">
+                    <div class="profile-avatar" id="modalAvatar">PG</div>
+                    <div class="profile-title-wrap">
+                        <h3 id="modalNama">Nama Pegawai</h3>
+                        <p id="modalSubjudul">NIP • Jabatan • Unit Kerja</p>
+                        <span id="modalBadge" class="badge tetap">Tetap</span>
+                    </div>
                 </div>
                 <button type="button" id="btnCloseProfile" class="btn-close-modal" title="Tutup">&times;</button>
             </div>
 
-            <div class="profile-section-title">A. Data Personil</div>
-            <div class="profile-grid">
-                <div class="profile-item"><span>NIP</span><strong id="detNip">-</strong></div>
-                <div class="profile-item"><span>Jenis Kelamin</span><strong id="detJk">-</strong></div>
-                <div class="profile-item"><span>Tempat, Tanggal Lahir</span><strong id="detTtl">-</strong></div>
-                <div class="profile-item"><span>No. Telepon / WhatsApp</span><strong id="detTelp">-</strong></div>
-                <div class="profile-item"><span>Email Resmi</span><strong id="detEmail">-</strong></div>
-                <div class="profile-item"><span>Alamat Domisili</span><strong id="detAlamat">-</strong></div>
-            </div>
+            <div class="profile-body">
+                <div class="profile-section-title">
+                    <span class="profile-section-dot"></span>
+                    Data Personil
+                </div>
+                <div class="profile-grid">
+                    <div class="profile-item"><span>NIP</span><strong id="detNip">-</strong></div>
+                    <div class="profile-item"><span>Jenis Kelamin</span><strong id="detJk">-</strong></div>
+                    <div class="profile-item"><span>Tempat, Tanggal Lahir</span><strong id="detTtl">-</strong></div>
+                    <div class="profile-item"><span>No. Telepon / WhatsApp</span><strong id="detTelp">-</strong></div>
+                    <div class="profile-item"><span>Email Resmi</span><strong id="detEmail">-</strong></div>
+                    <div class="profile-item"><span>Tanggal Bergabung</span><strong id="detTglGabung">-</strong></div>
+                    <div class="profile-item full-width"><span>Alamat Domisili</span><strong id="detAlamat">-</strong></div>
+                </div>
 
-            <div class="profile-section-title">B. Profil Khusus Kepegawaian Klinik</div>
-            <div class="profile-grid">
-                <div class="profile-item"><span>Unit Kerja / Poli</span><strong id="detUnit">-</strong></div>
-                <div class="profile-item"><span>Jabatan Fungsional</span><strong id="detJabatan">-</strong></div>
-                <div class="profile-item"><span>Pendidikan Terakhir</span><strong id="detPendidikan">-</strong></div>
-                <div class="profile-item"><span>No. STR / SIP / Sertifikasi</span><strong id="detStr">-</strong></div>
-                <div class="profile-item"><span>Spesialisasi / Kompetensi</span><strong id="detKompetensi">-</strong></div>
-                <div class="profile-item"><span>Shift Utama & Tgl Bergabung</span><strong id="detShiftGabung">-</strong></div>
+                <div class="profile-section-title mt-section">
+                    <span class="profile-section-dot"></span>
+                    Profil Khusus Kepegawaian Klinik
+                </div>
+                <div class="profile-grid">
+                    <div class="profile-item"><span>Unit Kerja / Poli</span><strong id="detUnit">-</strong></div>
+                    <div class="profile-item"><span>Jabatan Fungsional</span><strong id="detJabatan">-</strong></div>
+                    <div class="profile-item"><span>Pendidikan Terakhir</span><strong id="detPendidikan">-</strong></div>
+                    <div class="profile-item"><span>No. STR / SIP / Sertifikasi</span><strong id="detStr">-</strong></div>
+                    <div class="profile-item"><span>Jadwal Shift Utama</span><strong id="detShift">-</strong></div>
+                    <div class="profile-item"><span>Status Kepegawaian</span><strong id="detStatus">-</strong></div>
+                    <div class="profile-item full-width"><span>Spesialisasi / Kompetensi Utama</span><strong id="detKompetensi">-</strong></div>
+                </div>
+
+                <div class="profile-footer">
+                    <button type="button" id="btnSalinProfil" class="btn-copy-ringkasan">Salin Ringkasan Profil</button>
+                    <button type="button" id="btnTutupBawah" class="btn">Selesai</button>
+                </div>
             </div>
         </div>
     </div>
@@ -379,7 +520,16 @@
             };
         }
 
+        function buatInisial(nama) {
+            const bersih = (nama || "PG").replace(/^(dr\.|drg\.|Ns\.|apt\.)\s*/i, "").trim();
+            const parts = bersih.split(/\s+/).filter(Boolean);
+            if (parts.length === 0) return "PG";
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[1][0]).toUpperCase();
+        }
+
         let semuaPegawai = [];
+        let pegawaiAktifModal = null;
 
         function muatSemuaDataPegawai() {
             let tersimpan = [];
@@ -427,7 +577,7 @@
                         <td><span class="badge ${badgeClass}">${p.status}</span></td>
                         <td>
                             <button type="button" class="btn-detail" onclick="bukaProfilPegawai('${p.nip}')">
-                                Profil & Personil
+                                Detail Pegawai
                             </button>
                         </td>
                     </tr>
@@ -463,21 +613,31 @@
         function bukaProfilPegawai(nip) {
             const p = semuaPegawai.find((item) => item.nip === nip);
             if (!p) return;
+            pegawaiAktifModal = p;
 
+            document.getElementById("modalAvatar").textContent = buatInisial(p.nama);
             document.getElementById("modalNama").textContent = p.nama;
-            document.getElementById("modalSubjudul").textContent = `${p.nip} • ${p.jabatan} • ${p.unit} (${p.status})`;
+            document.getElementById("modalSubjudul").textContent = `${p.nip} • ${p.jabatan} • ${p.unit}`;
+
+            const badge = document.getElementById("modalBadge");
+            badge.textContent = `Pegawai ${p.status}`;
+            badge.className = `badge ${p.status === "Kontrak" ? "kontrak" : "tetap"}`;
+
             document.getElementById("detNip").textContent = p.nip;
             document.getElementById("detJk").textContent = p.jk || "-";
             document.getElementById("detTtl").textContent = p.ttl || "-";
             document.getElementById("detTelp").textContent = p.telp || "-";
             document.getElementById("detEmail").textContent = p.email || "-";
+            document.getElementById("detTglGabung").textContent = p.tglGabung || "-";
             document.getElementById("detAlamat").textContent = p.alamat || "-";
+
             document.getElementById("detUnit").textContent = p.unit || "-";
             document.getElementById("detJabatan").textContent = p.jabatan || "-";
             document.getElementById("detPendidikan").textContent = p.pendidikan || "-";
             document.getElementById("detStr").textContent = p.noStr || "-";
+            document.getElementById("detShift").textContent = p.shift || "-";
+            document.getElementById("detStatus").textContent = p.status || "-";
             document.getElementById("detKompetensi").textContent = p.kompetensi || "-";
-            document.getElementById("detShiftGabung").textContent = `${p.shift || "-"} • Sejak ${p.tglGabung || "-"}`;
 
             document.getElementById("profileOverlay").classList.remove("hidden");
         }
@@ -513,9 +673,35 @@
             document.getElementById("filterStatus").addEventListener("change", terapkanPencarian);
 
             const overlay = document.getElementById("profileOverlay");
-            document.getElementById("btnCloseProfile").addEventListener("click", () => overlay.classList.add("hidden"));
+            const tutupModal = () => overlay.classList.add("hidden");
+
+            document.getElementById("btnCloseProfile").addEventListener("click", tutupModal);
+            document.getElementById("btnTutupBawah").addEventListener("click", tutupModal);
             overlay.addEventListener("click", (e) => {
-                if (e.target === overlay) overlay.classList.add("hidden");
+                if (e.target === overlay) tutupModal();
+            });
+
+            document.getElementById("btnSalinProfil").addEventListener("click", function () {
+                if (!pegawaiAktifModal) return;
+                const p = pegawaiAktifModal;
+                const teks = [
+                    `PROFIL PEGAWAI - KLINIK PRATAMA SEHAT`,
+                    `Nama: ${p.nama} (${p.nip})`,
+                    `Jabatan / Unit: ${p.jabatan} - ${p.unit} (${p.status})`,
+                    `TTL: ${p.ttl} | JK: ${p.jk}`,
+                    `Telepon: ${p.telp} | Email: ${p.email}`,
+                    `Alamat: ${p.alamat}`,
+                    `Pendidikan: ${p.pendidikan}`,
+                    `STR / Sertifikasi: ${p.noStr}`,
+                    `Shift Utama: ${p.shift} | Bergabung: ${p.tglGabung}`,
+                    `Kompetensi: ${p.kompetensi}`
+                ].join("\n");
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(teks).then(() => {
+                        alert("Ringkasan profil " + p.nama + " berhasil disalin.");
+                    }).catch(() => {});
+                }
             });
         });
     </script>
