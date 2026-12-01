@@ -1,609 +1,406 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - SIMPEG Klinik Pratama Sehat</title>
-    <link rel="stylesheet" href="css/style.css">
-    <style>
-        :root {
-            --dash-navy: #0f172a;
-            --dash-coral: #f97316;
-            --dash-rose: #e11d48;
-            --dash-teal: #0d9488;
-            --dash-amber: #f59e0b;
-            --dash-bg: #fff7ed;
-            --dash-surface: #ffffff;
-            --dash-border: #fed7aa;
-        }
-
-        body {
-            background: linear-gradient(145deg, #fff7ed 0%, #f8fafc 45%, #fff1f2 100%);
-        }
-
-        /* Hero Banner Dashboard Baru */
-        .hero-banner {
-            background: linear-gradient(120deg, #0f172a 0%, #1e293b 55%, #9a3412 100%);
-            color: #ffffff;
-            border-radius: 20px;
-            padding: 24px 28px;
-            margin-bottom: 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
-        }
-
-        .hero-tag {
-            display: inline-block;
-            background: rgba(251, 146, 60, 0.22);
-            color: #fdba74;
-            border: 1px solid rgba(251, 146, 60, 0.45);
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 11.5px;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        .hero-banner h1 {
-            font-size: 24px;
-            font-weight: 800;
-            color: #ffffff;
-            background: none;
-            -webkit-text-fill-color: #ffffff;
-            margin-bottom: 4px;
-        }
-
-        .hero-banner p {
-            font-size: 13.5px;
-            color: #e2e8f0;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .hero-banner .user-info {
-            background: rgba(255, 255, 255, 0.14);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-
-        .btn-sm {
-            padding: 8px 14px;
-            font-size: 12.5px;
-            border-radius: 999px;
-            border: none;
-            cursor: pointer;
-            font-weight: 700;
-            transition: transform 0.15s ease, opacity 0.15s ease;
-        }
-
-        .btn-sm:hover {
-            transform: translateY(-1px);
-            opacity: 0.95;
-        }
-
-        .btn-switch-login {
-            background: #fb923c;
-            color: #0f172a;
-        }
-
-        .btn-logout {
-            background: #ffe4e6;
-            color: #be123c;
-        }
-
-        /* Kartu Statistik Gaya Baru */
-        .dash-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 24px;
-        }
-
-        .stat-box {
-            background: var(--dash-surface);
-            border-radius: 18px;
-            padding: 22px 24px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .stat-box:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 32px rgba(249, 115, 22, 0.12);
-        }
-
-        .stat-box::after {
-            content: "";
-            position: absolute;
-            right: -18px;
-            bottom: -18px;
-            width: 78px;
-            height: 78px;
-            border-radius: 50%;
-            opacity: 0.14;
-        }
-
-        .stat-box.total::after {
-            background: var(--dash-coral);
-        }
-
-        .stat-box.tetap::after {
-            background: var(--dash-teal);
-        }
-
-        .stat-box.kontrak::after {
-            background: var(--dash-rose);
-        }
-
-        .stat-label {
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #64748b;
-            margin-bottom: 8px;
-        }
-
-        .stat-value {
-            font-size: 36px;
-            font-weight: 800;
-            color: #0f172a;
-            line-height: 1.1;
-        }
-
-        .stat-sub {
-            margin-top: 8px;
-            font-size: 12px;
-            color: #64748b;
-        }
-
-        /* Grid Bento Bawah: Tabel Kiri + Ringkasan Unit Kanan */
-        .bento-grid {
-            display: grid;
-            grid-template-columns: 2.1fr 1fr;
-            gap: 22px;
-            align-items: start;
-        }
-
-        .unit-panel {
-            background: #ffffff;
-            border-radius: 18px;
-            padding: 22px 24px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
-        }
-
-        .unit-panel h2 {
-            font-size: 17px;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 6px;
-        }
-
-        .unit-panel p.unit-desc {
-            font-size: 12.5px;
-            color: #64748b;
-            margin-bottom: 16px;
-        }
-
-        .unit-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .unit-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 12px;
-            border-radius: 12px;
-            background: #fff7ed;
-            border: 1px solid var(--dash-border);
-            font-size: 13px;
-        }
-
-        .unit-name {
-            font-weight: 600;
-            color: #1e293b;
-        }
-
-        .unit-count {
-            background: #ea580c;
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 12px;
-            padding: 3px 10px;
-            border-radius: 999px;
-        }
-
-        /* Overlay Login di Dashboard */
-        .login-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.75);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            z-index: 9999;
-        }
-
-        .login-overlay.hidden {
-            display: none;
-        }
-
-        .login-modal {
-            width: 100%;
-            max-width: 400px;
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 28px 24px;
-            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
-            border-top: 6px solid #f97316;
-        }
-
-        .login-modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 18px;
-        }
-
-        .login-modal-header h2 {
-            margin: 0 0 4px;
-            font-size: 20px;
-            color: #0f172a;
-        }
-
-        .login-modal-header p {
-            margin: 0;
-            font-size: 13px;
-            color: #64748b;
-        }
-
-        .btn-close-login {
-            background: #f1f5f9;
-            border: none;
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            font-size: 18px;
-            line-height: 1;
-            color: #334155;
-            cursor: pointer;
-        }
-
-        .login-error {
-            display: none;
-            margin-bottom: 12px;
-            padding: 9px 12px;
-            border-radius: 8px;
-            background: #fee2e2;
-            color: #991b1b;
-            font-size: 13px;
-        }
-
-        @media (max-width: 960px) {
-            .bento-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Panel Login di Dashboard -->
-    <div id="loginOverlay" class="login-overlay">
-        <div class="login-modal">
-            <div class="login-modal-header">
-                <div>
-                    <h2>Login SIMPEG</h2>
-                    <p>Klinik Pratama Sehat</p>
-                </div>
-                <button type="button" id="btnCloseLogin" class="btn-close-login" title="Tutup">&times;</button>
-            </div>
-
-            <div id="loginError" class="login-error">Username dan password wajib diisi.</div>
-
-            <form id="dashboardLoginForm">
-                <div class="form-group">
-                    <label for="dashUsername">Username</label>
-                    <input type="text" id="dashUsername" placeholder="Contoh: admin.klinik" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="dashPassword">Password</label>
-                    <input type="password" id="dashPassword" placeholder="Masukkan password" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="dashRole">Jabatan / Peran</label>
-                    <select id="dashRole">
-                        <option value="Admin HRD">Admin HRD</option>
-                        <option value="Kepala Klinik">Kepala Klinik</option>
-                        <option value="Staf Kepegawaian">Staf Kepegawaian</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="btn" style="width:100%;">Masuk ke Dashboard</button>
-            </form>
-        </div>
-    </div>
-
-    <div class="container">
-        <aside class="sidebar">
-            <h2>SIMPEG</h2>
-            <p class="subtitle">Klinik Pratama Sehat</p>
-            <nav>
-                <ul>
-                    <li><a href="index.html" class="active">Dashboard</a></li>
-                    <li><a href="pegawai.html">Data Pegawai</a></li>
-                    <li><a href="tambah-pegawai.html">Tambah Pegawai</a></li>
-                    <li><a href="absensi.html">Absensi & Shift</a></li>
-                    <li><a href="#" id="menuLoginBtn">Login / Ganti Akun</a></li>
-                </ul>
-            </nav>
-        </aside>
-
-        <main class="main-content">
-            <section class="hero-banner">
-                <div>
-                    <span class="hero-tag">Portal Kepegawaian Klinik</span>
-                    <h1>Dashboard Klinik Pratama Sehat</h1>
-                    <p>Pantau jumlah personel, status kepegawaian, serta pegawai terbaru secara real-time.</p>
-                </div>
-                <div class="header-actions">
-                    <div class="user-info" id="userInfo">Admin HRD</div>
-                    <button type="button" id="btnOpenLogin" class="btn-sm btn-switch-login">Login</button>
-                    <button type="button" id="btnLogout" class="btn-sm btn-logout">Logout</button>
-                </div>
-            </section>
-
-            <section class="dash-stats">
-                <div class="stat-box total">
-                    <div class="stat-label">Total Pegawai</div>
-                    <div class="stat-value" id="totalPegawai">50</div>
-                    <div class="stat-sub">Otomatis bertambah saat data diinput</div>
-                </div>
-                <div class="stat-box tetap">
-                    <div class="stat-label">Pegawai Tetap</div>
-                    <div class="stat-value" id="pegawaiTetap">30</div>
-                    <div class="stat-sub">Tenaga medis & staf tetap aktif</div>
-                </div>
-                <div class="stat-box kontrak">
-                    <div class="stat-label">Pegawai Kontrak</div>
-                    <div class="stat-value" id="pegawaiKontrak">20</div>
-                    <div class="stat-sub">Tenaga kontrak & shift penunjang</div>
-                </div>
-            </section>
-
-            <div class="bento-grid">
-                <section class="content-box" style="margin-bottom:0;">
-                    <div class="box-header">
-                        <h2>Pegawai Baru Bergabung</h2>
-                        <a href="pegawai.html" class="btn">Lihat Semua Pegawai</a>
-                    </div>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>NIP</th>
-                                <th>Nama Lengkap</th>
-                                <th>Jabatan</th>
-                                <th>Unit / Poli</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbodyPegawaiBaru"></tbody>
-                    </table>
-                </section>
-
-                <aside class="unit-panel">
-                    <h2>Sebaran Unit Layanan</h2>
-                    <p class="unit-desc">Ringkasan jumlah personel per unit kerja klinik.</p>
-                    <ul class="unit-list" id="daftarUnitKlinik"></ul>
-                </aside>
-            </div>
-        </main>
-    </div>
-
-    <script>
-        const STORAGE_KEY = "simpeg_klinik_pegawai_v1";
-        const LOGIN_KEY = "simpeg_klinik_login_v1";
-
-        const dataAwal50 = [
-            { nip: "PEG-001", nama: "dr. Putri Gracia", jk: "Perempuan", jabatan: "Dokter Umum", unit: "Poli Umum", telp: "0812-3456-7890", status: "Tetap" },
-            { nip: "PEG-002", nama: "Ns. Ledy Oktavia, S.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0857-9270-0930", status: "Tetap" },
-            { nip: "PEG-003", nama: "apt. Odi Kase, S.Farm", jk: "Laki-laki", jabatan: "Apoteker", unit: "Instalasi Farmasi", telp: "0812-3456-7811", status: "Kontrak" },
-            { nip: "PEG-004", nama: "Maria Goreti, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0821-4455-6677", status: "Tetap" },
-            { nip: "PEG-005", nama: "Yohanes Bosco", jk: "Laki-laki", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0852-9988-7766", status: "Kontrak" },
-            { nip: "PEG-006", nama: "dr. Hendra Wijaya", jk: "Laki-laki", jabatan: "Dokter Umum", unit: "Poli Umum", telp: "0813-2201-4410", status: "Tetap" },
-            { nip: "PEG-007", nama: "drg. Ratna Kusuma", jk: "Perempuan", jabatan: "Dokter Gigi", unit: "Poli Gigi", telp: "0812-8810-3321", status: "Tetap" },
-            { nip: "PEG-008", nama: "Ns. Sari Lestari, S.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "Poli Umum", telp: "0853-4190-2214", status: "Tetap" },
-            { nip: "PEG-009", nama: "Ns. Budi Saputra, S.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0821-7730-9182", status: "Kontrak" },
-            { nip: "PEG-010", nama: "Mega Puspita, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0813-5509-1287", status: "Tetap" },
-            { nip: "PEG-011", nama: "apt. Dimas Pratama, S.Farm", jk: "Laki-laki", jabatan: "Apoteker", unit: "Instalasi Farmasi", telp: "0822-3019-4482", status: "Tetap" },
-            { nip: "PEG-012", nama: "Rina Nugroho, A.Md.Farm", jk: "Perempuan", jabatan: "Asisten Apoteker", unit: "Instalasi Farmasi", telp: "0856-8812-3094", status: "Kontrak" },
-            { nip: "PEG-013", nama: "Fajar Hidayat, A.Md.AK", jk: "Laki-laki", jabatan: "Analis Kesehatan", unit: "Laboratorium", telp: "0812-9043-1128", status: "Tetap" },
-            { nip: "PEG-014", nama: "Wulan Maharani, A.Md.AK", jk: "Perempuan", jabatan: "Analis Kesehatan", unit: "Laboratorium", telp: "0857-3319-8840", status: "Kontrak" },
-            { nip: "PEG-015", nama: "Agung Kurniawan", jk: "Laki-laki", jabatan: "Petugas Rekam Medis", unit: "Rekam Medis", telp: "0821-6094-7712", status: "Tetap" },
-            { nip: "PEG-016", nama: "Nadia Setyawati", jk: "Perempuan", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0813-7741-2095", status: "Kontrak" },
-            { nip: "PEG-017", nama: "Taufik Ramadhan", jk: "Laki-laki", jabatan: "Staf Keuangan", unit: "Keuangan & HRD", telp: "0852-1190-6634", status: "Tetap" },
-            { nip: "PEG-018", nama: "Yanti Anggraini, A.Md.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "Rawat Jalan", telp: "0812-4490-8821", status: "Tetap" },
-            { nip: "PEG-019", nama: "Rizky Permana, A.Md.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0858-2041-9930", status: "Kontrak" },
-            { nip: "PEG-020", nama: "Ayu Utami, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0823-9104-5529", status: "Tetap" },
-            { nip: "PEG-021", nama: "Wahyu Santoso", jk: "Laki-laki", jabatan: "Petugas Kebersihan", unit: "Umum & Kebersihan", telp: "0812-6671-3048", status: "Kontrak" },
-            { nip: "PEG-022", nama: "Melani Susanti", jk: "Perempuan", jabatan: "Petugas Kebersihan", unit: "Umum & Kebersihan", telp: "0857-4902-1183", status: "Kontrak" },
-            { nip: "PEG-023", nama: "Dian Pratiwi, A.Md.Farm", jk: "Perempuan", jabatan: "Asisten Apoteker", unit: "Instalasi Farmasi", telp: "0821-8840-2261", status: "Tetap" },
-            { nip: "PEG-024", nama: "Arif Rahman", jk: "Laki-laki", jabatan: "Petugas Keamanan", unit: "Keamanan", telp: "0813-3098-7745", status: "Tetap" },
-            { nip: "PEG-025", nama: "Citra Wulandari", jk: "Perempuan", jabatan: "Petugas Rekam Medis", unit: "Rekam Medis", telp: "0852-7741-9023", status: "Kontrak" },
-            { nip: "PEG-026", nama: "dr. Bayu Laksono", jk: "Laki-laki", jabatan: "Dokter Umum", unit: "Poli Umum", telp: "0812-1908-4456", status: "Tetap" },
-            { nip: "PEG-027", nama: "Putri Handayani, A.Md.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "Poli Gigi", telp: "0856-9012-3347", status: "Tetap" },
-            { nip: "PEG-028", nama: "Eko Prasetyo", jk: "Laki-laki", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0822-6619-0084", status: "Kontrak" },
-            { nip: "PEG-029", nama: "drg. Kevin Wijaya", jk: "Laki-laki", jabatan: "Dokter Gigi", unit: "Poli Gigi", telp: "0813-8821-5509", status: "Tetap" },
-            { nip: "PEG-030", nama: "Dewi Kartika, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0857-1102-8849", status: "Kontrak" },
-            { nip: "PEG-031", nama: "Ilham Mahendra, A.Md.AK", jk: "Laki-laki", jabatan: "Analis Kesehatan", unit: "Laboratorium", telp: "0821-3349-1120", status: "Tetap" },
-            { nip: "PEG-032", nama: "Siti Rahmawati", jk: "Perempuan", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0812-7710-9943", status: "Tetap" },
-            { nip: "PEG-033", nama: "Bagus Firmansyah, A.Md.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0853-9901-4428", status: "Kontrak" },
-            { nip: "PEG-034", nama: "Nurul Hidayah, A.Md.Farm", jk: "Perempuan", jabatan: "Asisten Apoteker", unit: "Instalasi Farmasi", telp: "0823-4410-8872", status: "Tetap" },
-            { nip: "PEG-035", nama: "Rendi Setiawan", jk: "Laki-laki", jabatan: "Petugas Keamanan", unit: "Keamanan", telp: "0812-5541-2290", status: "Kontrak" },
-            { nip: "PEG-036", nama: "Lina Marlina", jk: "Perempuan", jabatan: "Petugas Rekam Medis", unit: "Rekam Medis", telp: "0857-6620-3381", status: "Tetap" },
-            { nip: "PEG-037", nama: "dr. Anisa Rahma", jk: "Perempuan", jabatan: "Dokter Umum", unit: "Poli Umum", telp: "0813-1129-6604", status: "Tetap" },
-            { nip: "PEG-038", nama: "Dodi Ardiansyah", jk: "Laki-laki", jabatan: "Petugas Kebersihan", unit: "Umum & Kebersihan", telp: "0821-9087-3312", status: "Kontrak" },
-            { nip: "PEG-039", nama: "Maya Oktaviani, A.Md.Kep", jk: "Perempuan", jabatan: "Perawat Pelaksana", unit: "Rawat Jalan", telp: "0852-4419-7708", status: "Tetap" },
-            { nip: "PEG-040", nama: "Galih Prakoso", jk: "Laki-laki", jabatan: "Staf Keuangan", unit: "Keuangan & HRD", telp: "0812-3380-1194", status: "Tetap" },
-            { nip: "PEG-041", nama: "Klara Angelina, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0822-7740-5519", status: "Kontrak" },
-            { nip: "PEG-042", nama: "Fikri Haikal, A.Md.AK", jk: "Laki-laki", jabatan: "Analis Kesehatan", unit: "Laboratorium", telp: "0856-1190-8832", status: "Tetap" },
-            { nip: "PEG-043", nama: "Novianti Sari", jk: "Perempuan", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", telp: "0813-6602-4418", status: "Kontrak" },
-            { nip: "PEG-044", nama: "Reza Pahlevi, A.Md.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "UGD", telp: "0821-5520-9914", status: "Tetap" },
-            { nip: "PEG-045", nama: "Shinta Damayanti, A.Md.Farm", jk: "Perempuan", jabatan: "Asisten Apoteker", unit: "Instalasi Farmasi", telp: "0857-8831-2209", status: "Kontrak" },
-            { nip: "PEG-046", nama: "Antonius Bria", jk: "Laki-laki", jabatan: "Petugas Keamanan", unit: "Keamanan", telp: "0812-9910-6647", status: "Tetap" },
-            { nip: "PEG-047", nama: "Yuliana Tallo", jk: "Perempuan", jabatan: "Petugas Rekam Medis", unit: "Rekam Medis", telp: "0823-1180-7725", status: "Tetap" },
-            { nip: "PEG-048", nama: "Bima Sakti, A.Md.Kep", jk: "Laki-laki", jabatan: "Perawat Pelaksana", unit: "Poli Umum", telp: "0852-3309-8816", status: "Kontrak" },
-            { nip: "PEG-049", nama: "Veronika Dhae, A.Md.Keb", jk: "Perempuan", jabatan: "Bidan", unit: "Poli KIA", telp: "0813-4421-0098", status: "Tetap" },
-            { nip: "PEG-050", nama: "Samuel Neno", jk: "Laki-laki", jabatan: "Petugas Kebersihan", unit: "Umum & Kebersihan", telp: "0821-2290-4461", status: "Kontrak" }
-        ];
-
-        function getDaftarPegawai() {
-            const tersimpan = localStorage.getItem(STORAGE_KEY);
-            if (!tersimpan) {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(dataAwal50));
-                return dataAwal50;
-            }
-            try {
-                const parsed = JSON.parse(tersimpan);
-                return Array.isArray(parsed) && parsed.length > 0 ? parsed : dataAwal50;
-            } catch (_) {
-                return dataAwal50;
-            }
-        }
-
-        function updateStatusLoginUI() {
-            const userInfoEl = document.getElementById("userInfo");
-            const loginOverlay = document.getElementById("loginOverlay");
-            const rawLogin = localStorage.getItem(LOGIN_KEY);
-
-            if (rawLogin) {
-                try {
-                    const sesi = JSON.parse(rawLogin);
-                    if (sesi && sesi.username) {
-                        userInfoEl.textContent = `${sesi.role || "Admin HRD"} (${sesi.username})`;
-                        loginOverlay.classList.add("hidden");
-                        return;
-                    }
-                } catch (_) {}
-            }
-
-            userInfoEl.textContent = "Tamu (Belum Login)";
-            loginOverlay.classList.remove("hidden");
-        }
-
-        function renderSebaranUnit(daftar) {
-            const hitungUnit = {};
-            daftar.forEach((p) => {
-                const u = p.unit || "Lainnya";
-                hitungUnit[u] = (hitungUnit[u] || 0) + 1;
-            });
-
-            const terurut = Object.entries(hitungUnit).sort((a, b) => b[1] - a[1]);
-            const listEl = document.getElementById("daftarUnitKlinik");
-            listEl.innerHTML = terurut.map(([unit, jumlah]) => `
-                <li class="unit-item">
-                    <span class="unit-name">${unit}</span>
-                    <span class="unit-count">${jumlah} org</span>
-                </li>
-            `).join("");
-        }
-
-        document.addEventListener("DOMContentLoaded", function () {
-            updateStatusLoginUI();
-
-            const daftar = getDaftarPegawai();
-            const total = daftar.length;
-            const tetap = daftar.filter((p) => p.status === "Tetap").length;
-            const kontrak = daftar.filter((p) => p.status === "Kontrak").length;
-
-            document.getElementById("totalPegawai").textContent = total;
-            document.getElementById("pegawaiTetap").textContent = tetap;
-            document.getElementById("pegawaiKontrak").textContent = kontrak;
-
-            const terbaru = daftar.length > 50
-                ? daftar.slice(-5).reverse()
-                : daftar.slice(0, 5);
-
-            const tbody = document.getElementById("tbodyPegawaiBaru");
-            tbody.innerHTML = terbaru.map((p) => `
-                <tr>
-                    <td>${p.nip}</td>
-                    <td>${p.nama}</td>
-                    <td>${p.jabatan}</td>
-                    <td>${p.unit}</td>
-                    <td><span class="badge ${p.status === "Tetap" ? "tetap" : "kontrak"}">${p.status}</span></td>
-                </tr>
-            `).join("");
-
-            renderSebaranUnit(daftar);
-
-            const loginOverlay = document.getElementById("loginOverlay");
-            const loginForm = document.getElementById("dashboardLoginForm");
-            const loginError = document.getElementById("loginError");
-
-            document.getElementById("btnOpenLogin").addEventListener("click", function () {
-                loginError.style.display = "none";
-                loginOverlay.classList.remove("hidden");
-            });
-
-            document.getElementById("menuLoginBtn").addEventListener("click", function (e) {
-                e.preventDefault();
-                loginError.style.display = "none";
-                loginOverlay.classList.remove("hidden");
-            });
-
-            document.getElementById("btnCloseLogin").addEventListener("click", function () {
-                loginOverlay.classList.add("hidden");
-            });
-
-            loginForm.addEventListener("submit", function (e) {
-                e.preventDefault();
-                const username = document.getElementById("dashUsername").value.trim();
-                const password = document.getElementById("dashPassword").value.trim();
-                const role = document.getElementById("dashRole").value;
-
-                if (!username || !password) {
-                    loginError.style.display = "block";
-                    return;
-                }
-
-                loginError.style.display = "none";
-                localStorage.setItem(LOGIN_KEY, JSON.stringify({
-                    username,
-                    role,
-                    loginAt: new Date().toISOString()
-                }));
-
-                updateStatusLoginUI();
-                loginForm.reset();
-            });
-
-            document.getElementById("btnLogout").addEventListener("click", function () {
-                localStorage.removeItem(LOGIN_KEY);
-                updateStatusLoginUI();
-            });
-        });
-    </script>
-</body>
-</html>
+/* =========================================================
+   SIMPEG Klinik Pratama Sehat - Royal Amethyst & Mint Theme
+   ========================================================= */
+
+:root {
+    --primary: #6d28d9;
+    --primary-hover: #5b21b6;
+    --indigo: #3730a3;
+    --navy: #1e1b4b;
+    --mint: #10b981;
+    --mint-soft: #d1fae5;
+    --mint-text: #065f46;
+    --sky-soft: #e0f2fe;
+    --sky-text: #075985;
+    --bg-gradient: linear-gradient(145deg, #f5f3ff 0%, #f8fafc 50%, #ecfdf5 100%);
+    --surface: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --purple-border: #ddd6fe;
+    --shadow-sm: 0 8px 20px rgba(30, 27, 75, 0.06);
+    --shadow-md: 0 14px 30px rgba(76, 29, 149, 0.12);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    line-height: 1.55;
+    min-height: 100vh;
+}
+
+/* =========================================================
+   Layout Utama (Sidebar Kiri + Konten Kanan)
+   ========================================================= */
+
+.container,
+.simpeg-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar,
+.simpeg-sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #1e1b4b 0%, #312e81 60%, #4c1d95 100%);
+    color: #ffffff;
+    padding: 26px 18px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 6px 0 24px rgba(30, 27, 75, 0.14);
+}
+
+.sidebar h2,
+.simpeg-brand {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #34d399;
+    margin-bottom: 4px;
+}
+
+.sidebar .subtitle,
+.simpeg-sub {
+    font-size: 12.5px;
+    color: #c7d2fe;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sidebar nav ul,
+.simpeg-nav {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a,
+.simpeg-nav a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: #e0e7ff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.18s ease;
+}
+
+.sidebar nav a:hover,
+.simpeg-nav a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.sidebar nav a.active,
+.simpeg-nav a.active {
+    background: #10b981;
+    color: #06281e;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+}
+
+.main-content,
+.simpeg-main {
+    flex: 1;
+    padding: 26px 32px;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   Header Halaman
+   ========================================================= */
+
+header {
+    background: linear-gradient(120deg, #1e1b4b 0%, #3730a3 60%, #6d28d9 100%);
+    color: #ffffff;
+    padding: 20px 26px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.user-info,
+.user-badge {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* =========================================================
+   Kartu Statistik
+   ========================================================= */
+
+.cards,
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.card,
+.stat-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    border-top: 4px solid #7c3aed;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:nth-child(2),
+.stat-card.tetap {
+    border-top-color: #10b981;
+}
+
+.card:nth-child(3),
+.stat-card.kontrak {
+    border-top-color: #0284c7;
+}
+
+.card:hover,
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.card h3,
+.stat-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.card .number,
+.stat-num {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.1;
+}
+
+/* =========================================================
+   Kotak Konten & Header Box
+   ========================================================= */
+
+.content-box,
+.panel {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 24px 26px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+}
+
+.box-header,
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.box-header h2,
+.panel-header h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+/* =========================================================
+   Tombol & Badge
+   ========================================================= */
+
+.btn,
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);
+    color: #ffffff;
+    text-decoration: none;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(109, 40, 217, 0.25);
+    transition: all 0.2s ease;
+}
+
+.btn:hover,
+.btn-primary:hover {
+    background: linear-gradient(135deg, #5b21b6 0%, #4338ca 100%);
+    transform: translateY(-1px);
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge.tetap {
+    background: var(--mint-soft);
+    color: var(--mint-text);
+}
+
+.badge.kontrak {
+    background: var(--sky-soft);
+    color: var(--sky-text);
+}
+
+/* =========================================================
+   Tabel Seragam
+   ========================================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+th {
+    text-align: left;
+    padding: 12px 14px;
+    background: #f5f3ff;
+    color: #4c1d95;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid var(--purple-border);
+}
+
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1e293b;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background: #faf5ff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================================================
+   Input, Select & Form
+   ========================================================= */
+
+.form-group,
+.form-field {
+    margin-bottom: 15px;
+}
+
+.form-group label,
+.form-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.form-field input,
+.form-field select,
+.search-input,
+.filter-select {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-main);
+    background: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.form-field input:focus,
+.form-field select:focus,
+.search-input:focus,
+.filter-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14);
+}
+
+/* =========================================================
+   Responsif Layar HP / Tablet
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .container,
+    .simpeg-layout {
+        flex-direction: column;
+    }
+
+    .sidebar,
+    .simpeg-sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .main-content,
+    .simpeg-main {
+        padding: 18px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
