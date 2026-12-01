@@ -4,139 +4,390 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - SIMPEG Klinik Pratama Sehat</title>
-    <link rel="stylesheet" href="css/style.css">
     <style>
-        body.login-body {
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            padding: 20px;
-            box-sizing: border-box;
-        }
-        .login-box {
-            width: 100%;
-            max-width: 400px;
-            background: #ffffff;
-            border-radius: 12px;
-            padding: 32px 28px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-            box-sizing: border-box;
-        }
-        .login-header {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-        .login-header h1 {
-            margin: 0 0 6px;
-            font-size: 22px;
+            padding: 24px;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.16), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.22), transparent 45%),
+                linear-gradient(145deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
             color: #0f172a;
         }
-        .login-header p {
-            margin: 0;
-            font-size: 13px;
+
+        .auth-card {
+            width: 100%;
+            max-width: 860px;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            background: #ffffff;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 28px 65px rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Panel Kiri */
+        .auth-brand {
+            background: linear-gradient(165deg, #1e1b4b 0%, #3730a3 55%, #5b21b6 100%);
+            color: #ffffff;
+            padding: 36px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.18);
+            color: #6ee7b7;
+            border: 1px solid rgba(110, 231, 183, 0.35);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            width: fit-content;
+            margin-bottom: 14px;
+        }
+
+        .brand-pill::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34d399;
+        }
+
+        .auth-brand h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .auth-brand .clinic-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #c7d2fe;
+            margin-bottom: 14px;
+        }
+
+        .auth-brand p.desc {
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #e0e7ff;
+        }
+
+        .role-highlights {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 12.5px;
+            color: #e0e7ff;
+        }
+
+        .role-highlights li {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 9px 12px;
+            border-radius: 10px;
+        }
+
+        .role-highlights strong {
+            color: #34d399;
+        }
+
+        /* Panel Kanan */
+        .auth-form-panel {
+            padding: 36px 34px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .form-top {
+            margin-bottom: 22px;
+        }
+
+        .form-top h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1e1b4b;
+            margin-bottom: 4px;
+        }
+
+        .form-top p {
+            font-size: 13.5px;
             color: #64748b;
         }
-        .login-box .form-group {
-            margin-bottom: 16px;
-        }
-        .login-box label {
-            display: block;
-            margin-bottom: 6px;
+
+        .alert-box {
+            display: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #ffe4e6;
+            color: #be123c;
+            border: 1px solid #fecdd3;
             font-size: 13px;
             font-weight: 600;
-            color: #334155;
+            margin-bottom: 16px;
         }
-        .login-box input,
-        .login-box select {
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group input,
+        .form-group select {
             width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
+            padding: 11px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 11px;
             font-size: 14px;
-            box-sizing: border-box;
+            font-family: inherit;
+            color: #0f172a;
+            background: #f8fafc;
+            transition: all 0.2s ease;
         }
-        .login-box .btn {
-            width: 100%;
-            padding: 11px;
-            margin-top: 6px;
-            text-align: center;
+
+        .form-group input.has-toggle {
+            padding-right: 68px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: #6d28d9;
+            box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.14);
+        }
+
+        .btn-toggle-pass {
+            position: absolute;
+            right: 10px;
+            background: #ede9fe;
+            color: #5b21b6;
+            border: none;
+            border-radius: 7px;
+            padding: 5px 9px;
+            font-size: 11.5px;
+            font-weight: 700;
             cursor: pointer;
         }
-        .login-alert {
-            display: none;
-            margin-bottom: 14px;
-            padding: 10px 12px;
-            border-radius: 8px;
-            background: #fee2e2;
-            color: #991b1b;
-            font-size: 13px;
+
+        .btn-toggle-pass:hover {
+            background: #ddd6fe;
         }
-        .login-hint {
-            margin-top: 16px;
-            padding: 10px 12px;
-            background: #f8fafc;
-            border-radius: 8px;
-            font-size: 12px;
-            color: #475569;
+
+        .action-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(109, 40, 217, 0.3);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 26px rgba(109, 40, 217, 0.38);
+        }
+
+        .btn-demo {
+            width: 100%;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1.5px solid #a7f3d0;
+            background: #ecfdf5;
+            color: #065f46;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.18s ease;
+        }
+
+        .btn-demo:hover {
+            background: #d1fae5;
+        }
+
+        .auth-footer {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12.5px;
+            color: #64748b;
+        }
+
+        .auth-footer a {
+            color: #6d28d9;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 780px) {
+            .auth-card {
+                grid-template-columns: 1fr;
+                max-width: 440px;
+            }
+
+            .auth-brand,
+            .auth-form-panel {
+                padding: 26px 22px;
+            }
         }
     </style>
 </head>
-<body class="login-body">
-    <div class="login-box">
-        <div class="login-header">
-            <h1>SIMPEG</h1>
-            <p>Klinik Pratama Sehat — Login Sistem</p>
-        </div>
-
-        <div id="loginAlert" class="login-alert">Silakan isi username, password, dan role terlebih dahulu.</div>
-
-        <form id="formLogin">
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" placeholder="Contoh: admin.hrd" required>
+<body>
+    <div class="auth-card">
+        <section class="auth-brand">
+            <div>
+                <div class="brand-pill">Sistem Kepegawaian Klinik</div>
+                <h1>SIMPEG</h1>
+                <div class="clinic-name">Klinik Pratama Sehat</div>
+                <p class="desc">
+                    Kelola data personil, profil khusus tenaga medis &amp; non-medis, status kepegawaian, serta rekap pegawai secara terpusat.
+                </p>
             </div>
 
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" placeholder="Masukkan password" required>
+            <ul class="role-highlights">
+                <li><strong>Admin HRD:</strong> Kelola data pegawai, tambah personel baru, dan pantau statistik.</li>
+                <li><strong>Kepala Klinik:</strong> Tinjau sebaran unit layanan dan status kepegawaian.</li>
+                <li><strong>Staf Kepegawaian:</strong> Pencarian profil personil &amp; administrasi harian.</li>
+            </ul>
+        </section>
+
+        <section class="auth-form-panel">
+            <div class="form-top">
+                <h2>Masuk ke Akun</h2>
+                <p>Silakan masukkan kredensial untuk mengakses dashboard klinik.</p>
             </div>
 
-            <div class="form-group">
-                <label for="role">Role Pengguna</label>
-                <select id="role">
-                    <option value="Admin HRD">Admin HRD</option>
-                    <option value="Kepala Klinik">Kepala Klinik</option>
-                    <option value="Staf Kepegawaian">Staf Kepegawaian</option>
-                </select>
+            <div id="loginAlert" class="alert-box">Mohon lengkapi username dan password terlebih dahulu.</div>
+
+            <form id="formLogin">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Contoh: ledy.hrd" autocomplete="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input type="password" id="password" class="has-toggle" placeholder="Masukkan password" autocomplete="current-password" required>
+                        <button type="button" id="btnTogglePass" class="btn-toggle-pass">Lihat</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Peran / Jabatan Akses</label>
+                    <select id="role">
+                        <option value="Admin HRD">Admin HRD</option>
+                        <option value="Kepala Klinik">Kepala Klinik</option>
+                        <option value="Staf Kepegawaian">Staf Kepegawaian</option>
+                    </select>
+                </div>
+
+                <div class="action-row">
+                    <button type="submit" class="btn-submit">Masuk ke Dashboard</button>
+                    <button type="button" id="btnFillDemo" class="btn-demo">Isi Cepat Akun Demo HRD</button>
+                </div>
+            </form>
+
+            <div class="auth-footer">
+                <span>Klinik Pratama Sehat</span>
+                <a href="index.html">Kembali ke Dashboard &rarr;</a>
             </div>
-
-            <button type="submit" class="btn">Masuk</button>
-        </form>
-
-        <div class="login-hint">
-            Masukkan username dan password apa saja untuk masuk ke dashboard klinik.
-        </div>
+        </section>
     </div>
 
     <script>
         const LOGIN_KEY = "simpeg_klinik_login_v1";
 
+        const inputUser = document.getElementById("username");
+        const inputPass = document.getElementById("password");
+        const selectRole = document.getElementById("role");
+        const alertBox = document.getElementById("loginAlert");
+        const btnTogglePass = document.getElementById("btnTogglePass");
+        const btnFillDemo = document.getElementById("btnFillDemo");
+
+        btnTogglePass.addEventListener("click", function () {
+            const isPassword = inputPass.type === "password";
+            inputPass.type = isPassword ? "text" : "password";
+            btnTogglePass.textContent = isPassword ? "Sembunyi" : "Lihat";
+        });
+
+        btnFillDemo.addEventListener("click", function () {
+            inputUser.value = "admin.hrd";
+            inputPass.value = "klinik123";
+            selectRole.value = "Admin HRD";
+            alertBox.style.display = "none";
+        });
+
         document.getElementById("formLogin").addEventListener("submit", function (e) {
             e.preventDefault();
-            const username = document.getElementById("username").value.trim();
-            const password = document.getElementById("password").value.trim();
-            const role = document.getElementById("role").value;
-            const alertEl = document.getElementById("loginAlert");
+            const username = inputUser.value.trim();
+            const password = inputPass.value.trim();
+            const role = selectRole.value;
 
             if (!username || !password) {
-                alertEl.style.display = "block";
+                alertBox.style.display = "block";
                 return;
             }
 
-            alertEl.style.display = "none";
+            alertBox.style.display = "none";
             localStorage.setItem(LOGIN_KEY, JSON.stringify({
                 username: username,
                 role: role,
