@@ -5,6 +5,149 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Absensi & Shift - SIMPEG Klinik Pratama Sehat</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .absensi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.65fr;
+            gap: 20px;
+            align-items: start;
+            margin-bottom: 24px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .toolbar-row .search-input {
+            flex: 1;
+            min-width: 210px;
+        }
+
+        .toolbar-row .filter-select {
+            min-width: 150px;
+            width: auto;
+        }
+
+        .status-absen {
+            display: inline-block;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-absen.hadir {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-absen.terlambat {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-absen.izin {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .status-absen.sakit,
+        .status-absen.alpha {
+            background: #ffe4e6;
+            color: #be123c;
+        }
+
+        .btn-aksi-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-mini {
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-cepat-hadir {
+            background: #ecfdf5;
+            color: #065f46;
+            border-color: #a7f3d0;
+        }
+
+        .btn-cepat-hadir:hover {
+            background: #d1fae5;
+        }
+
+        .btn-hapus-absen {
+            background: #fff1f2;
+            color: #be123c;
+            border-color: #fecdd3;
+        }
+
+        .btn-hapus-absen:hover {
+            background: #ffe4e6;
+        }
+
+        .btn-export {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-export:hover {
+            background: #d1fae5;
+        }
+
+        .toast-msg {
+            display: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .empty-absen {
+            text-align: center;
+            padding: 26px 14px;
+            color: #64748b;
+            font-size: 13.5px;
+        }
+
+        @media (max-width: 960px) {
+            .absensi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="container">
@@ -17,68 +160,410 @@
                     <li><a href="pegawai.html">Data Pegawai</a></li>
                     <li><a href="tambah-pegawai.html">Tambah Pegawai</a></li>
                     <li><a href="absensi.html" class="active">Absensi & Shift</a></li>
+                    <li><a href="login.html">Logout</a></li>
                 </ul>
             </nav>
         </aside>
 
         <main class="main-content">
             <header>
-                <h1>Rekap Absensi & Jadwal Shift</h1>
+                <h1>Absensi & Jadwal Shift Pegawai</h1>
                 <div class="user-info">Admin HRD</div>
             </header>
 
-            <section class="content-box">
-                <div class="box-header">
-                    <h2>Kehadiran Hari Ini (27 November 2026)</h2>
+            <section class="stats-row">
+                <div class="stat-card tetap">
+                    <div class="stat-title">Hadir Hari Ini</div>
+                    <div class="stat-num" id="statHadir">0</div>
                 </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>NIP</th>
-                            <th>Nama Pegawai</th>
-                            <th>Jadwal Shift</th>
-                            <th>Jam Masuk</th>
-                            <th>Jam Pulang</th>
-                            <th>Keterangan</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>PEG-001</td>
-                            <td>dr. Putri Gracia</td>
-                            <td>Pagi (08:00 - 15:00)</td>
-                            <td>07:52</td>
-                            <td>15:05</td>
-                            <td><span class="badge hadir">Hadir</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-002</td>
-                            <td>Ns. Ledy Oktavia, S.Kep</td>
-                            <td>Pagi (07:30 - 14:30)</td>
-                            <td>07:25</td>
-                            <td>14:35</td>
-                            <td><span class="badge hadir">Hadir</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-003</td>
-                            <td>Odi Kase, S.Farm</td>
-                            <td>Siang (14:00 - 21:00)</td>
-                            <td>13:55</td>
-                            <td>-</td>
-                            <td><span class="badge hadir">Hadir</span></td>
-                        </tr>
-                        <tr>
-                            <td>PEG-004</td>
-                            <td>Maria Goreti, A.Md.Keb</td>
-                            <td>Pagi (08:00 - 15:00)</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td><span class="badge izin">Izin / Cuti</span></td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="stat-card">
+                    <div class="stat-title">Terlambat</div>
+                    <div class="stat-num" id="statTerlambat">0</div>
+                </div>
+                <div class="stat-card kontrak">
+                    <div class="stat-title">Izin / Cuti</div>
+                    <div class="stat-num" id="statIzin">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Sakit / Alpha</div>
+                    <div class="stat-num" id="statTidakHadir">0</div>
+                </div>
             </section>
+
+            <div class="absensi-grid">
+                <!-- Form Input Absensi -->
+                <section class="content-box">
+                    <div class="box-header">
+                        <h2>Catat Absensi</h2>
+                    </div>
+
+                    <div id="absenToast" class="toast-msg">Data absensi berhasil disimpan.</div>
+
+                    <form id="formAbsensi">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="tglAbsen">Tanggal</label>
+                                <input type="date" id="tglAbsen" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="jamMasuk">Jam Masuk</label>
+                                <input type="time" id="jamMasuk" value="07:30">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pilihPegawai">Pegawai</label>
+                            <select id="pilihPegawai" required></select>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="shiftAbsen">Shift Kerja</label>
+                                <select id="shiftAbsen">
+                                    <option value="Pagi (07.00 - 14.00)">Pagi (07.00 - 14.00)</option>
+                                    <option value="Siang (14.00 - 21.00)">Siang (14.00 - 21.00)</option>
+                                    <option value="Malam (21.00 - 07.00)">Malam (21.00 - 07.00)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="statusAbsen">Status Kehadiran</label>
+                                <select id="statusAbsen">
+                                    <option value="Hadir">Hadir</option>
+                                    <option value="Terlambat">Terlambat</option>
+                                    <option value="Izin">Izin</option>
+                                    <option value="Sakit">Sakit</option>
+                                    <option value="Alpha">Alpha</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ketAbsen">Keterangan (Opsional)</label>
+                            <input type="text" id="ketAbsen" placeholder="Contoh: Dinas poli pagi / Surat dokter">
+                        </div>
+
+                        <button type="submit" class="btn" style="width:100%;">Simpan Absensi</button>
+                    </form>
+                </section>
+
+                <!-- Tabel Riwayat Absensi -->
+                <section class="content-box">
+                    <div class="box-header">
+                        <h2 id="judulRiwayatAbsen">Riwayat Absensi</h2>
+                        <button type="button" id="btnExportCsv" class="btn-export">Ekspor CSV</button>
+                    </div>
+
+                    <div class="toolbar-row">
+                        <input
+                            type="date"
+                            id="filterTanggalAbsen"
+                            class="filter-select"
+                            title="Filter tanggal"
+                        />
+                        <input
+                            type="text"
+                            id="cariAbsen"
+                            class="search-input"
+                            placeholder="Cari nama, NIP, atau unit..."
+                        />
+                        <select id="filterStatusAbsen" class="filter-select">
+                            <option value="">Semua Status</option>
+                            <option value="Hadir">Hadir</option>
+                            <option value="Terlambat">Terlambat</option>
+                            <option value="Izin">Izin</option>
+                            <option value="Sakit">Sakit</option>
+                            <option value="Alpha">Alpha</option>
+                        </select>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Pegawai</th>
+                                <th>Unit & Shift</th>
+                                <th>Jam</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyAbsensi"></tbody>
+                    </table>
+                </section>
+            </div>
         </main>
     </div>
+
+    <script>
+        const STORAGE_PEGAWAI = "simpeg_klinik_pegawai_v1";
+        const STORAGE_ABSENSI = "simpeg_klinik_absensi_v1";
+        const LOGIN_KEY = "simpeg_klinik_login_v1";
+
+        const pegawaiFallback = [
+            { nip: "PEG-001", nama: "dr. Putri Gracia", jabatan: "Dokter Umum", unit: "Poli Umum", shift: "Pagi (07.00 - 14.00)" },
+            { nip: "PEG-002", nama: "Ns. Ledy Oktavia, S.Kep", jabatan: "Perawat Pelaksana", unit: "UGD", shift: "Pagi (07.00 - 14.00)" },
+            { nip: "PEG-003", nama: "apt. Odi Kase, S.Farm", jabatan: "Apoteker", unit: "Instalasi Farmasi", shift: "Siang (14.00 - 21.00)" },
+            { nip: "PEG-004", nama: "Maria Goreti, A.Md.Keb", jabatan: "Bidan", unit: "Poli KIA", shift: "Pagi (07.00 - 14.00)" },
+            { nip: "PEG-005", nama: "Yohanes Bosco", jabatan: "Staf Administrasi", unit: "Pendaftaran & Kasir", shift: "Pagi (07.00 - 14.00)" }
+        ];
+
+        function tanggalHariIniISO() {
+            const d = new Date();
+            const tahun = d.getFullYear();
+            const bulan = String(d.getMonth() + 1).padStart(2, "0");
+            const hari = String(d.getDate()).padStart(2, "0");
+            return `${tahun}-${bulan}-${hari}`;
+        }
+
+        function ambilDaftarPegawai() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_PEGAWAI) || "[]");
+                if (Array.isArray(raw) && raw.length > 0) return raw;
+            } catch (_) {}
+            return pegawaiFallback;
+        }
+
+        function ambilDataAbsensi() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_ABSENSI) || "[]");
+                if (Array.isArray(raw) && raw.length > 0) return raw;
+            } catch (_) {}
+
+            const hariIni = tanggalHariIniISO();
+            const awal = [
+                { id: "ABS-1", tanggal: hariIni, nip: "PEG-001", nama: "dr. Putri Gracia", unit: "Poli Umum", shift: "Pagi (07.00 - 14.00)", jam: "07:15", status: "Hadir", keterangan: "Poli pagi buka tepat waktu" },
+                { id: "ABS-2", tanggal: hariIni, nip: "PEG-002", nama: "Ns. Ledy Oktavia, S.Kep", unit: "UGD", shift: "Pagi (07.00 - 14.00)", jam: "07:05", status: "Hadir", keterangan: "Triase UGD" },
+                { id: "ABS-3", tanggal: hariIni, nip: "PEG-003", nama: "apt. Odi Kase, S.Farm", unit: "Instalasi Farmasi", shift: "Siang (14.00 - 21.00)", jam: "14:18", status: "Terlambat", keterangan: "Kemacetan rute" },
+                { id: "ABS-4", tanggal: hariIni, nip: "PEG-004", nama: "Maria Goreti, A.Md.Keb", unit: "Poli KIA", shift: "Pagi (07.00 - 14.00)", jam: "-", status: "Izin", keterangan: "Keperluan keluarga" }
+            ];
+            localStorage.setItem(STORAGE_ABSENSI, JSON.stringify(awal));
+            return awal;
+        }
+
+        function simpanDataAbsensi(list) {
+            localStorage.setItem(STORAGE_ABSENSI, JSON.stringify(list));
+        }
+
+        function perbaruiStatistik(semuaAbsen) {
+            const tglAcuan = document.getElementById("filterTanggalAbsen").value || tanggalHariIniISO();
+            const perTanggal = semuaAbsen.filter((a) => a.tanggal === tglAcuan);
+
+            document.getElementById("statHadir").textContent = perTanggal.filter((a) => a.status === "Hadir").length;
+            document.getElementById("statTerlambat").textContent = perTanggal.filter((a) => a.status === "Terlambat").length;
+            document.getElementById("statIzin").textContent = perTanggal.filter((a) => a.status === "Izin").length;
+            document.getElementById("statTidakHadir").textContent = perTanggal.filter((a) => a.status === "Sakit" || a.status === "Alpha").length;
+        }
+
+        function badgeClassAbsen(status) {
+            const s = (status || "").toLowerCase();
+            if (s === "hadir") return "hadir";
+            if (s === "terlambat") return "terlambat";
+            if (s === "izin") return "izin";
+            if (s === "sakit") return "sakit";
+            return "alpha";
+        }
+
+        function renderAbsensi() {
+            const semuaAbsen = ambilDataAbsensi();
+            perbaruiStatistik(semuaAbsen);
+
+            const tglFilter = document.getElementById("filterTanggalAbsen").value;
+            const kataKunci = document.getElementById("cariAbsen").value.toLowerCase().trim();
+            const statusFilter = document.getElementById("filterStatusAbsen").value;
+
+            const hasil = semuaAbsen.filter((item) => {
+                const cocokTgl = !tglFilter || item.tanggal === tglFilter;
+                const cocokStatus = !statusFilter || item.status === statusFilter;
+                const cocokKata =
+                    !kataKunci ||
+                    (item.nama && item.nama.toLowerCase().includes(kataKunci)) ||
+                    (item.nip && item.nip.toLowerCase().includes(kataKunci)) ||
+                    (item.unit && item.unit.toLowerCase().includes(kataKunci)) ||
+                    (item.keterangan && item.keterangan.toLowerCase().includes(kataKunci));
+                return cocokTgl && cocokStatus && cocokKata;
+            });
+
+            document.getElementById("judulRiwayatAbsen").textContent = `Riwayat Absensi (${hasil.length} Data)`;
+            const tbody = document.getElementById("tbodyAbsensi");
+
+            if (hasil.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-absen">
+                            Belum ada data absensi yang sesuai dengan filter saat ini.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = hasil.map((item) => `
+                <tr>
+                    <td>${item.tanggal}</td>
+                    <td>
+                        <strong>${item.nama}</strong><br>
+                        <small style="color:#64748b;">${item.nip}</small>
+                    </td>
+                    <td>
+                        ${item.unit}<br>
+                        <small style="color:#5b21b6;">${item.shift || "-"}</small>
+                    </td>
+                    <td>${item.jam || "-"}</td>
+                    <td>
+                        <span class="status-absen ${badgeClassAbsen(item.status)}">${item.status}</span>
+                        ${item.keterangan ? `<br><small style="color:#64748b;">${item.keterangan}</small>` : ""}
+                    </td>
+                    <td>
+                        <div class="btn-aksi-group">
+                            ${item.status !== "Hadir" ? `<button type="button" class="btn-mini btn-cepat-hadir" onclick="tandaiHadir('${item.id}')">Tandai Hadir</button>` : ""}
+                            <button type="button" class="btn-mini btn-hapus-absen" onclick="hapusAbsensi('${item.id}')">Hapus</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        function tandaiHadir(id) {
+            const list = ambilDataAbsensi().map((item) => {
+                if (item.id === id) {
+                    return {
+                        ...item,
+                        status: "Hadir",
+                        jam: item.jam && item.jam !== "-" ? item.jam : "07:30"
+                    };
+                }
+                return item;
+            });
+            simpanDataAbsensi(list);
+            renderAbsensi();
+        }
+
+        function hapusAbsensi(id) {
+            const list = ambilDataAbsensi().filter((item) => item.id !== id);
+            simpanDataAbsensi(list);
+            renderAbsensi();
+        }
+
+        function eksporCsvAbsensi() {
+            const list = ambilDataAbsensi();
+            if (list.length === 0) return;
+
+            const header = ["Tanggal", "NIP", "Nama Pegawai", "Unit Kerja", "Shift", "Jam Masuk", "Status", "Keterangan"];
+            const baris = list.map((a) => [
+                a.tanggal,
+                a.nip,
+                `"${(a.nama || "").replace(/"/g, '""')}"`,
+                `"${(a.unit || "").replace(/"/g, '""')}"`,
+                `"${(a.shift || "").replace(/"/g, '""')}"`,
+                a.jam || "-",
+                a.status,
+                `"${(a.keterangan || "").replace(/"/g, '""')}"`
+            ].join(","));
+
+            const csvContent = "\uFEFF" + [header.join(","), ...baris].join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `rekap-absensi-klinik-${tanggalHariIniISO()}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function tampilkanInfoLogin() {
+            const rawLogin = localStorage.getItem(LOGIN_KEY);
+            const userInfoEl = document.querySelector(".user-info");
+            if (rawLogin && userInfoEl) {
+                try {
+                    const sesi = JSON.parse(rawLogin);
+                    if (sesi && sesi.username) {
+                        userInfoEl.textContent = `${sesi.role || "Admin HRD"} (${sesi.username})`;
+                    }
+                } catch (_) {}
+            }
+
+            document.querySelectorAll('a[href="login.html"]').forEach((link) => {
+                link.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    localStorage.removeItem(LOGIN_KEY);
+                    window.location.href = "login.html";
+                });
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            tampilkanInfoLogin();
+
+            const today = tanggalHariIniISO();
+            document.getElementById("tglAbsen").value = today;
+            document.getElementById("filterTanggalAbsen").value = today;
+
+            const daftarPegawai = ambilDaftarPegawai();
+            const selectPegawai = document.getElementById("pilihPegawai");
+            selectPegawai.innerHTML = daftarPegawai.map((p) =>
+                `<option value="${p.nip}">${p.nip} — ${p.nama} (${p.unit})</option>`
+            ).join("");
+
+            const shiftSelect = document.getElementById("shiftAbsen");
+            function sinkronShiftPegawai() {
+                const terpilih = daftarPegawai.find((p) => p.nip === selectPegawai.value);
+                if (terpilih && terpilih.shift) {
+                    const opsiCocok = Array.from(shiftSelect.options).find((opt) => opt.value === terpilih.shift);
+                    if (opsiCocok) shiftSelect.value = terpilih.shift;
+                }
+            }
+            selectPegawai.addEventListener("change", sinkronShiftPegawai);
+            sinkronShiftPegawai();
+
+            document.getElementById("formAbsensi").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const nip = selectPegawai.value;
+                const pegawai = daftarPegawai.find((p) => p.nip === nip) || daftarPegawai[0];
+                const tanggal = document.getElementById("tglAbsen").value || today;
+                const status = document.getElementById("statusAbsen").value;
+                const jamInput = document.getElementById("jamMasuk").value;
+                const jam = (status === "Izin" || status === "Sakit" || status === "Alpha") ? "-" : (jamInput || "07:30");
+                const shift = shiftSelect.value;
+                const keterangan = document.getElementById("ketAbsen").value.trim();
+
+                const listLama = ambilDataAbsensi().filter((a) => !(a.tanggal === tanggal && a.nip === pegawai.nip));
+                const entriBaru = {
+                    id: "ABS-" + Date.now(),
+                    tanggal,
+                    nip: pegawai.nip,
+                    nama: pegawai.nama,
+                    unit: pegawai.unit,
+                    shift,
+                    jam,
+                    status,
+                    keterangan
+                };
+
+                listLama.unshift(entriBaru);
+                simpanDataAbsensi(listLama);
+
+                document.getElementById("filterTanggalAbsen").value = tanggal;
+                document.getElementById("ketAbsen").value = "";
+
+                const toast = document.getElementById("absenToast");
+                toast.textContent = `Absensi ${pegawai.nama} (${status}) untuk ${tanggal} berhasil disimpan.`;
+                toast.style.display = "block";
+                setTimeout(() => {
+                    toast.style.display = "none";
+                }, 3000);
+
+                renderAbsensi();
+            });
+
+            document.getElementById("filterTanggalAbsen").addEventListener("change", renderAbsensi);
+            document.getElementById("cariAbsen").addEventListener("input", renderAbsensi);
+            document.getElementById("filterStatusAbsen").addEventListener("change", renderAbsensi);
+            document.getElementById("btnExportCsv").addEventListener("click", eksporCsvAbsensi);
+
+            renderAbsensi();
+        });
+    </script>
 </body>
 </html>
